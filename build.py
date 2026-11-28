@@ -61,7 +61,22 @@ GLOSS = re.compile(r"(（[^（）]*）|\([^()]*\))")
 SENT = re.compile(r"[^。！？；\u2063]*[。！？；\u2063]+(?:[”’」』）]*[。！？；]+)*[”’」』）]*|[^。！？；\u2063]+$")      # \u2063（不可见分隔符，不显示）可加在逗号后，让该处也断成一个悬浮句
 
 
+_NOTE_SPAN = re.compile(r"【[^】]*】")
+_MASK = {"。": "\ue000", "！": "\ue001", "？": "\ue002", "；": "\ue003"}
+
+
+_SPLIT_CFG = {"mask_notes": False}
+
+
 def split_sents(s):
+    if "【" in s and _SPLIT_CFG["mask_notes"]:      # 【…】批语里的句末标点不分句（批语随它所批的句子一起走）
+        masked = _NOTE_SPAN.sub(lambda m: "".join(_MASK.get(c, c) for c in m.group()), s)
+        unmask = {v: k for k, v in _MASK.items()}
+        return ["".join(unmask.get(c, c) for c in x) for x in split_sents(masked)] if masked != s else _split_sents(s)
+    return _split_sents(s)
+
+
+def _split_sents(s):
     parts = [x for x in SENT.findall(s) if x.strip()]
     # A trailing editorial bracket closes the preceding sentence.
     if len(parts) > 1 and parts[-1].strip() == "〉":
@@ -2504,6 +2519,7 @@ def build_poetry(bslug, spec):
         secs = parse_poems(files)
         overlay_notes(bslug, slug, secs)
         overlay_gloss(bslug, slug, secs)
+        _SPLIT_CFG["mask_notes"] = bslug == "hongloumeng"
         stage_book = bslug if bslug in STAGE_BOOKS and (bslug != "taohuashan" or slug.startswith("p")) else None
         if (bslug, slug) == ("erke", "040"):
             stage_book = bslug
