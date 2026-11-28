@@ -1656,6 +1656,7 @@ POETRY = {
     "pingshanlengyan": _notes_spec("pingshanlengyan", "平山冷燕", "［清］荻岸山人"),
     "haoqiuzhuan": _notes_spec("haoqiuzhuan", "好逑传", "［清］名教中人"),
     "shenghuameng": _notes_spec("shenghuameng", "生花梦", "［清］娥川主人"),
+    "wenmingxiaoshi": _notes_spec("wenmingxiaoshi", "文明小史", "［清］李宝嘉"),
     "huodiyu": _notes_spec("huodiyu", "活地狱", "［清］李宝嘉"),
     "zhongguoxianzaiji": _notes_spec("zhongguoxianzaiji", "中国现在记", "［清］李宝嘉"),
     "jinshinianguaixianzhuang": _notes_spec("jinshinianguaixianzhuang", "近十年之怪现状", "［清］吴趼人"),
@@ -1944,6 +1945,7 @@ BOOK_INTRO = {
     "pingshanlengyan": "清初才子佳人小说，署荻岸山人编次，二十回，又名《四才子书》，写山黛、冷绛雪两位才女与平如衡、燕白颔两位才子以诗才相知、终成姻缘的故事。",
     "haoqiuzhuan": "清初才子佳人小说，署名教中人编次，十八回，又名《侠义风月传》，写铁中玉与水冰心患难相助、终成眷属，二人发乎情、止乎礼。",
     "shenghuameng": "清初才子佳人小说，署娥川主人，四卷十二回，写康梦庚、冯玉如、贡鸣岐、马玉等人在水荒、盗寨与官府征剿之间的离合奇遇，诗词书信颇多。",
+    "wenmingxiaoshi": "李宝嘉的晚清小说，六十回借庚子前后维新、办学堂、出洋留学与科举改制的种种闹剧，讽刺官绅书生对“文明”的假借与误解。",
     "huodiyu": "李宝嘉的晚清小说，四十三回各写一桩案件或一类衙门弊端，从讼师、书办、差役到典史、管狱，揭露州县官场的敲诈与酷虐。",
     "zhongguoxianzaiji": "李宝嘉的晚清小说，十二回写新政前后各地官员的钻营、捐输、办学堂与练新军，讽刺借新政牟利的官场。",
     "jinshinianguaixianzhuang": "吴趼人的晚清小说，传世二十回，写清末官场、商场与新旧交替中的怪事，是未完之作。",
@@ -2296,7 +2298,7 @@ def parse_poems(paths):
 YEAR_LEAD = re.compile(r"^((?:宋|金)?(?:徽宗|钦宗|高宗|孝宗|光宗|宁宗)?(?:宣和|靖康|建炎|绍兴|隆兴|乾道|淳熙|绍熙|庆元|嘉泰|开禧|嘉定)?(?:[一二三四五六七八九十]+|元)年(?:[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]?)?)")      # 瓯北诗话·陆放翁年谱的纪年
 DRAMA = re.compile(r"(〔[^〕]*〕|【[^】]*】)")
 # 只有题解与注释、不设白话的书（原文本身是白话或半白话）
-NOTES_ONLY = {"huodiyu", "zhongguoxianzaiji", "jinshinianguaixianzhuang", "huanhai", "xiaodehao1w", "xiaodehao2w", "guosetianxiang", "taowuxianping", "dongduji", "xiaodehao1", "xiaodehao2", "huanxiyuanjia", "dongyouji", "xiaozan", "qingpingshantang", "yinshuici", "yujiaoli", "pingshanlengyan", "haoqiuzhuan", "shenghuameng", "wudaishipinghua", "jiaohongji", "fengshenyanyi", "dongzhoulieguozhi", "qingshi", "gujintangai", "sanxiawuyi", "liushizhongqu", "jiandengxinhua", "jiandengyuhua", "xingshiyinyuan", "guwangyan", "huayuehen", "haishanghualiezhuan", "qiludeng", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi"}
+NOTES_ONLY = {"wenmingxiaoshi", "huodiyu", "zhongguoxianzaiji", "jinshinianguaixianzhuang", "huanhai", "xiaodehao1w", "xiaodehao2w", "guosetianxiang", "taowuxianping", "dongduji", "xiaodehao1", "xiaodehao2", "huanxiyuanjia", "dongyouji", "xiaozan", "qingpingshantang", "yinshuici", "yujiaoli", "pingshanlengyan", "haoqiuzhuan", "shenghuameng", "wudaishipinghua", "jiaohongji", "fengshenyanyi", "dongzhoulieguozhi", "qingshi", "gujintangai", "sanxiawuyi", "liushizhongqu", "jiandengxinhua", "jiandengyuhua", "xingshiyinyuan", "guwangyan", "huayuehen", "haishanghualiezhuan", "qiludeng", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi"}
 STAGE_BOOKS = {"changshengdian", "xixiangji", "taohuashan", "qiangtoumashang", "qiannulihun", "guanhanqing", "zhaoshigu", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi", "mudanting", "liushizhongqu"}
 # 科白、脚色用圆括号标注的剧本（桃花扇，以及维基文库上一批元杂剧、六十种曲）：括号内同样显示为小字灰体
 PAREN_STAGE_BOOKS = {"taohuashan", "jianfubei", "likuifujing", "kanqiannu", "qiuhuxiqi", "wangcandenglou", "chenzhoudimi", "liushizhongqu"}
@@ -2841,6 +2843,7 @@ INITIAL.setdefault("生", "S")
 INITIAL.setdefault("活", "H")
 INITIAL.setdefault("近", "J")
 INITIAL.setdefault("宦", "H")
+INITIAL.setdefault("文", "W")
 INITIAL.setdefault("中", "Z")
 INITIAL.setdefault("佛", "F")
 INITIAL.update({"二": "E", "公": "G", "了": "L", "棋": "Q", "朱": "Z"})

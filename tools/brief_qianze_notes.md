@@ -1,6 +1,6 @@
 # 活地狱、中国现在记、近十年之怪现状、宦海：只写注释（不写白话）
 
-BOOK 为 huodiyu（《活地狱》，李伯元，43 回加楔子，晚清清末官场、衙门、差役、讼师、典史、监狱的酷虐与敲诈）、zhongguoxianzaiji（《中国现在记》，李伯元，12 回加楔子，晚清新政前后各地官员的钻营、捐输、办学堂、训练新军、开矿等事）、jinshinianguaixianzhuang（《近十年之怪现状》，吴趼人，20 回，写清末官场、商场与新旧交替中的怪事）、huanhai（《宦海》，张春帆，20 回，写清末官场的升沉、谋缺、候补与官眷生活）之一。批次见 `sources/BOOK/job_batches.json` 第 K 项（从 0 数起），每项是若干作业 `[页slug, 起始节, 结束节, 字数]`（每页即一回，一回一节）。
+BOOK 为 wenmingxiaoshi（《文明小史》，李伯元，60 回加楔子，写庚子前后维新、科举停废、出洋留学、新旧学堂、教案与洋务中的各色官绅、书生与洋人，借以讽刺晚清“文明”之假）、huodiyu（《活地狱》，李伯元，43 回加楔子，晚清清末官场、衙门、差役、讼师、典史、监狱的酷虐与敲诈）、zhongguoxianzaiji（《中国现在记》，李伯元，12 回加楔子，晚清新政前后各地官员的钻营、捐输、办学堂、训练新军、开矿等事）、jinshinianguaixianzhuang（《近十年之怪现状》，吴趼人，20 回，写清末官场、商场与新旧交替中的怪事）、huanhai（《宦海》，张春帆，20 回，写清末官场的升沉、谋缺、候补与官眷生活）之一。批次见 `sources/BOOK/job_batches.json` 第 K 项（从 0 数起），每项是若干作业 `[页slug, 起始节, 结束节, 字数]`（每页即一回，一回一节）。
 
 - 先读 `tools/annotation_guide.md` 和 `tools/brief_notes5.md` 里关于格式的部分，但**不写白话**：每个段落只写 `"注"`，`"译"` 一律给 `[]`；每节必写 `"题解"`。
 - 每个作业：`python3 tools/show_texts.py BOOK 页slug 起始节 结束节` 看原文与分段；用 Write 写 `sources/BOOK/annotations/<页slug>__<起始节>.json`，再 `python3 tools/check_job.py BOOK 页slug 起始节 结束节` 须输出 OK。作业较大时，用你自己专属的 scratchpad 子目录（名字带上 BOOK 与 K）分段生成再合并，**不要使用共享的 gen.py 等通用文件名**。
