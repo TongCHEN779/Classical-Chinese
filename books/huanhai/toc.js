@@ -1,0 +1,7 @@
+(function(){var D=[["l","p001.html","第一回 说楔子敷陈宦海 奉恩纶廉访升官"],["l","p002.html","第二回 金方伯匹马捉赌棍 卢孝廉半路代羁囚"],["l","p003.html","第三回 受贿赂逆子窃关防 还收据中丞怜死友"],["l","p004.html","第四回 理军需纳锾赎罪 续鸾胶请假完姻"],["l","p005.html","第五回 寻条约压倒群英 起酸风泼翻醋罐"],["l","p006.html","第六回 戒冶游密派调查员 行军令棍责候补道"],["l","p007.html","第七回 起雄师制军剿乱 革巡长廉访施威"],["l","p008.html","第八回 袁太守大闹按察衙 王观察统兵柳州府"],["l","p009.html","第九回 惊兵变统领捐躯 战安南参戎胜敌"],["l","p010.html","第十回 救属国巡抚出奇谋 中奸计英雄飞碧血"],["l","p011.html","第十一回 木小端开筵醉花月 匡忠伯星夜入皇都"],["l","p012.html","第十二回 宣制军督师平乱匪 任大令奋勇逐强徒"],["l","p013.html","第十三回 真卤莽误杀良民 假糊涂枪歼巨寇"],["l","p014.html","第十四回 杀差官英豪罹法网 施巧计匹马出牢笼"],["l","p015.html","第十五回 赋小星扁舟逃歇浦 访同乡千里走长途"],["l","p016.html","第十六回 施世杰游营插耳箭 陈连泰独力办堤工"],["l","p017.html","第十七回 过羊城太守访良友 坐飞轿主政吃虚惊"],["l","p018.html","第十八回 撞肩舆晦气遇灾星 酿恶果宾东争口舌"],["l","p019.html","第十九回 弃人寰太守赴修文 索苞苴贪官衔宿怨"],["l","p020.html","第二十回 六万言敷陈宦海 二十回结束全书"]];var t=document.querySelector('.toc.side');if(!t)return;var ul=t.querySelector('ul'),cur=t.getAttribute('data-cur'),tp=t.querySelector('template');
+D.forEach(function(d){var li=document.createElement('li');
+if(d[0]==='g'){li.className='grp';li.textContent=d[1];}
+else if(d[0]==='x'){var s=document.createElement('span');s.textContent=d[1];li.appendChild(s);}
+else{var a=document.createElement('a');a.href=d[1];a.innerHTML=d[2];li.appendChild(a);
+if(d[1]===cur){li.className='cur';a.setAttribute('aria-current','page');if(tp)li.appendChild(tp.content.cloneNode(true));}}
+ul.appendChild(li);});})();
