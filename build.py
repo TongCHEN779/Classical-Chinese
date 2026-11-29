@@ -1761,8 +1761,16 @@ POETRY = {
                           footer="七篇十四卷、二百六十章全部整理：每章配逐句白话、题解与注释。"),
     "zhuangzi": _works_spec("zhuangzi", "庄子", "［战国］庄周及其后学", "段", gloss=True, groups=[("内篇（七篇）", 7), ("外篇（十五篇）", 15), ("杂篇（十一篇）", 11)],
                             footer="三十三篇全部整理：篇内按维基文库的自然段分节，每段配逐句白话、题解与注释。"),
-    "yuchuxinzhi": _works_spec("yuchuxinzhi", "虞初新志", "［清］张潮 辑", "篇", gloss=True,
-                               footer="二十卷全部整理：序跋凡例与卷一至卷二十，每篇配逐句白话、题解与注释。原文取自维基文库；原书的张潮、友人评语随各篇保留。文中维基文库标为无法识别的字，写作“□”。"),
+    "yuchuxinzhi": dict(_works_spec("yuchuxinzhi", "虞初新志", "［清］张潮 辑", "篇", gloss=True,
+                               footer="二十卷全部整理：序跋凡例与卷一至卷二十，每篇配逐句白话、题解与注释。原文取自维基文库；原书的张潮、友人评语随各篇保留。文中维基文库标为无法识别的字，写作“□”。"), byline_heading=True),
+    "fenshu": _works_spec("fenshu", "焚书", "［明］李贽", "篇", gloss=True,
+                          footer="序、卷一至卷六与增补全部整理，每篇配逐句白话、题解与注释。原文取自维基文库；文中维基文库标为无法识别的字，写作“□”。"),
+    "changduanjing": _works_spec("changduanjing", "长短经", "［唐］赵蕤", "篇", gloss=True,
+                                 footer="序与九卷六十四篇全部整理，每篇配逐句白话、题解与注释；原文中作者自注（〈……〉“议曰”〔……〕）一并保留并译出。原文取自维基文库。"),
+    "mingrenyishi": _works_spec("mingrenyishi", "名人轶事", "［清］佚名", "则", gloss=True,
+                                footer="四卷一百余则全部整理，每则配逐句白话、题解与注释。原文取自维基文库；原文中的小注（〈……〉）一并保留并译出。"),
+    "datangxiyuji": _works_spec("datangxiyuji", "大唐西域记", "［唐］玄奘 译，辩机 撰", "节", gloss=True,
+                                footer="序二篇与十二卷全部整理，每节配逐句白话、题解与注释；原文中的原注（〈唐言某某〉等）一并保留并译出。各节标题为维基文库整理者所加。原文取自维基文库。"),
     "erya": _works_spec("erya", "尔雅", "［先秦］佚名", "条", gloss=True,
                         footer="十九篇全部整理：每条配逐句白话，每节有题解，并附词条注释。原文取自维基文库；郭璞注、邢昺疏等不收。"),
     "daodejing": _works_spec("daodejing", "道德经", "［春秋］老子（王弼本）", "章", gloss=True,
@@ -2029,6 +2037,10 @@ BOOK_INTRO = {
     "mengzi": "记战国中期孟子言行的著作，以问答与辩论为主，主张性善、仁政与王道，七篇十四卷，列入“四书”。",
     "zhuangzi": "战国庄周及其后学的著作，旧称《南华真经》，分内、外、杂三篇共三十三篇，以寓言说理，想象奇诡，是道家的重要典籍。",
     "yuchuxinzhi": "清张潮（心斋）辑的传奇笔记总集，二十卷，康熙年间成书，收明末清初文人所写的奇人、奇事、奇物传记与笔记，如《大铁椎传》《核舟记》《柳敬亭传》《圆圆传》《板桥杂记》等，多为当时名家之文。",
+    "fenshu": "明李贽（卓吾）的书信杂文集，六卷加增补：书答、杂述、读史、诗，直抒“童心”之说，批判假道学，是晚明思想史上的名著，后被列为禁书。",
+    "changduanjing": "唐赵蕤所撰的政论兼兵略之书，九卷六十四篇，论君臣之道、识人用人、治乱兴亡与霸业权变，源出纵横家，自注详博。",
+    "mingrenyishi": "清人佚名所辑的四卷轶事笔记，一百余则，记清代官员、将帅、学者的言行与掌故，如年羹尧、田文镜、纪晓岚、郑成功、彭玉麟、左宗棠等。",
+    "datangxiyuji": "唐玄奘西行求法归来后口述、辩机笔录的西域地理与佛教史地要籍，十二卷，记贞观年间所历一百三十八国的疆域、风俗、物产与佛教遗迹、传说。",
     "erya": "我国最早的训诂辞书，十三经之一，十九篇，分释诂、释言、释训、释亲、释宫、释器、释乐、释天、释地、释丘、释山、释水、释草、释木、释虫、释鱼、释鸟、释兽、释畜，成书约在战国至西汉初。",
     "daodejing": "又称《老子》，道家最重要的经典，五千言分《道经》《德经》，通行八十一章；这里依王弼本整理经文。",
     "shenglvqimeng": "清代车万育编的蒙学读物，按平水韵分三十个韵部，以对句训练对仗与声律，涉及天文、地理、人物与典故。",
@@ -2563,7 +2575,12 @@ def build_poetry(bslug, spec):
         for si, sec in enumerate(secs, 1):
             parts = [f'<section class="entry" id="e{si}">']
             multi = len(secs) > 1 or bool(spec.get("sub_single"))      # 选本：卷内只有一篇也列子目录条目、正文加子标题
-            parts.append(f'<h3>{ed_plain(esc(sec["title"]))}</h3>' if multi and sec["title"] != title and not (bslug == "gujintangai" and sec["title"] == "正文") else "")
+            au_html = ""
+            if spec.get("byline_heading") and sec["chunks"] and "o" in sec["chunks"][0] and re.fullmatch(r"──[^，。！？；：]{1,20}", sec["chunks"][0]["o"]):
+                c0 = sec["chunks"].pop(0)      # 篇首单独一行的署名（“──魏禧（冰叔）”）改放标题后，小字灰体；署名的注释并入题解
+                au_html = f' <span class="au">{esc(c0["o"][2:])}</span>'
+                sec["intro"].extend("作者简介：" + n.split("：", 1)[1] for n in c0["notes"] if "：" in n)
+            parts.append(f'<h3>{ed_plain(esc(sec["title"]))}{au_html}</h3>' if multi and sec["title"] != title and not (bslug == "gujintangai" and sec["title"] == "正文") else "")
             entry_source = spec.get("section_sources", {}).get(slug, {}).get(sec["title"])
             if entry_source:
                 label = esc(entry_source.get("label", "维基文库"))
@@ -2854,6 +2871,10 @@ INITIAL.setdefault("宦", "H")
 INITIAL.setdefault("文", "W")
 INITIAL.setdefault("尔", "E")
 INITIAL.setdefault("虞", "Y")
+INITIAL.setdefault("焚", "F")
+INITIAL.setdefault("长", "C")
+INITIAL.setdefault("名", "M")
+INITIAL.setdefault("大", "D")
 INITIAL.setdefault("中", "Z")
 INITIAL.setdefault("佛", "F")
 INITIAL.update({"二": "E", "公": "G", "了": "L", "棋": "Q", "朱": "Z"})

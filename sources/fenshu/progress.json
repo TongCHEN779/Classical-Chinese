@@ -1,0 +1,93 @@
+{
+ "pages": [
+  {
+   "slug": "xu",
+   "title": "序",
+   "sections": 2,
+   "source": {
+    "title": "焚書",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8",
+    "revision": "1504905",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "juan01",
+   "title": "卷一",
+   "sections": 26,
+   "source": {
+    "title": "焚書/卷一",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%8D%B71",
+    "revision": "1143137",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "juan02",
+   "title": "卷二",
+   "sections": 51,
+   "source": {
+    "title": "焚書/卷二",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%8D%B72",
+    "revision": "1130155",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "juan03",
+   "title": "卷三",
+   "sections": 37,
+   "source": {
+    "title": "焚書/卷三",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%8D%B73",
+    "revision": "7904681",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "juan04",
+   "title": "卷四",
+   "sections": 54,
+   "source": {
+    "title": "焚書/卷四",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%8D%B74",
+    "revision": "1316386",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "juan05",
+   "title": "卷五",
+   "sections": 49,
+   "source": {
+    "title": "焚書/卷五",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%8D%B75",
+    "revision": "1130150",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "juan06",
+   "title": "卷六",
+   "sections": 147,
+   "source": {
+    "title": "焚書/卷六",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%8D%B76",
+    "revision": "1430265",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  },
+  {
+   "slug": "zengbu",
+   "title": "增补",
+   "sections": 13,
+   "source": {
+    "title": "焚書/增补",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%84%9A%E6%9B%B8/%E5%A2%9E%E8%A3%9C",
+    "revision": "1171341",
+    "text_sha256": "48f37e79ae44cc5f1e693502c93185fb62de151bfd0fcb7b6b65e7bb59973dec"
+   }
+  }
+ ],
+ "book": "焚书"
+}

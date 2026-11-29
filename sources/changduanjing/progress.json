@@ -1,0 +1,115 @@
+{
+ "pages": [
+  {
+   "slug": "xu",
+   "title": "序",
+   "sections": 1,
+   "source": {
+    "title": "長短經/序",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%BA%8F",
+    "revision": "2430036",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan01",
+   "title": "卷一 文上",
+   "sections": 8,
+   "source": {
+    "title": "長短經/卷一",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E4%B8%80",
+    "revision": "1151498",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan02",
+   "title": "卷二 文中",
+   "sections": 4,
+   "source": {
+    "title": "長短經/卷二",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E4%BA%8C",
+    "revision": "7904755",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan03",
+   "title": "卷三 文下",
+   "sections": 4,
+   "source": {
+    "title": "長短經/卷三",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E4%B8%89",
+    "revision": "7904844",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan04",
+   "title": "卷四 霸纪上",
+   "sections": 1,
+   "source": {
+    "title": "長短經/卷四",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E5%9B%9B",
+    "revision": "517871",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan05",
+   "title": "卷五 霸纪中",
+   "sections": 1,
+   "source": {
+    "title": "長短經/卷五",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E4%BA%94",
+    "revision": "7904905",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan06",
+   "title": "卷六 霸纪下",
+   "sections": 1,
+   "source": {
+    "title": "長短經/卷六",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E5%85%AD",
+    "revision": "1492272",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan07",
+   "title": "卷七 权议",
+   "sections": 2,
+   "source": {
+    "title": "長短經/卷七",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E4%B8%83",
+    "revision": "1149284",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan08",
+   "title": "卷八 杂说",
+   "sections": 19,
+   "source": {
+    "title": "長短經/卷八",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E5%85%AB",
+    "revision": "7904858",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  },
+  {
+   "slug": "juan09",
+   "title": "卷九 兵权",
+   "sections": 24,
+   "source": {
+    "title": "長短經/卷九",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%95%B7%E7%9F%AD%E7%B6%93/%E5%8D%B7%E4%B9%9D",
+    "revision": "856425",
+    "text_sha256": "1f8094afe33c5961a31ed36598583ab2f96272ef013a69fc3e9cbb74af1a1ca2"
+   }
+  }
+ ],
+ "book": "长短经"
+}
