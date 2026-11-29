@@ -49,7 +49,9 @@ BOOKS = [
     }
 ]
 
-CSS_LINK = '<link rel="stylesheet" href="{r}assets/style.css">'
+import hashlib as _hl
+_CSS_V = _hl.md5((Path(__file__).resolve().parent / "assets" / "style.css").read_bytes()).hexdigest()[:8]      # 样式改了就换链接，避免浏览器沿用旧缓存
+CSS_LINK = '<link rel="stylesheet" href="{r}assets/style.css?v=' + _CSS_V + '">'
 
 
 def esc(s):
@@ -1666,8 +1668,8 @@ POETRY = {
     "qiludeng": _texts_spec("qiludeng", "歧路灯", "［清］李绿园", groups=True),
     "lvyexianzong": _orig_spec("lvyexianzong", "绿野仙踪", "［清］李百川"),
     "guwangyan": _notes_spec("guwangyan", "姑妄言", "［清］曹去晶"),
-    "zibuyu": _orig_spec("zibuyu", "子不语", "［清］袁枚"),
-    "xuzibuyu": _orig_spec("xuzibuyu", "续子不语", "［清］袁枚"),
+    "zibuyu": dict(_orig_spec("zibuyu", "子不语", "［清］袁枚"), original_only=False, no_tip=False, strict_pairs=True),      # 原文页 + 叠加逐句白话（sources/zibuyu/gloss/）
+    "xuzibuyu": dict(_orig_spec("xuzibuyu", "续子不语", "［清］袁枚"), original_only=False, no_tip=False, strict_pairs=True),      # 同上（sources/xuzibuyu/gloss/）
     "sanxiawuyi": _notes_spec("sanxiawuyi", "三侠五义", "［清］石玉昆"),
     "xiaowuyi": _orig_spec("xiaowuyi", "小五义", "［清］石玉昆"),
     "shigongan": _orig_spec("shigongan", "施公案", "［清］佚名"),
