@@ -1,0 +1,126 @@
+{
+ "pages": [
+  {
+   "slug": "xu",
+   "title": "序",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳序",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3%E5%BA%8F",
+    "revision": "1760739",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan01",
+   "title": "卷一",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷一",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B701",
+    "revision": "1967242",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan02",
+   "title": "卷二",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷二",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B702",
+    "revision": "1308133",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan03",
+   "title": "卷三",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷三",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B703",
+    "revision": "1376015",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan04",
+   "title": "卷四",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷四",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B704",
+    "revision": "1504165",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan05",
+   "title": "卷五",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷五",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B705",
+    "revision": "1504164",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan06",
+   "title": "卷六",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷六",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B706",
+    "revision": "1375952",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan07",
+   "title": "卷七",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷七",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B707",
+    "revision": "2635017",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan08",
+   "title": "卷八",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷八",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B708",
+    "revision": "2602340",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan09",
+   "title": "卷九",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷九",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B709",
+    "revision": "1376541",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  },
+  {
+   "slug": "juan10",
+   "title": "卷十",
+   "sections": 1,
+   "source": {
+    "title": "大唐大慈恩寺三藏法師傳/卷十",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E5%A4%A7%E6%85%88%E6%81%A9%E5%AF%BA%E4%B8%89%E8%97%8F%E6%B3%95%E5%B8%AB%E5%82%B3/%E5%8D%B710",
+    "revision": "2633427",
+    "text_sha256": "0651a4d5e9190a49cffde45912c77b896a60f937df138e8999dd40998679b2fe"
+   }
+  }
+ ],
+ "book": "大唐大慈恩寺三藏法师传"
+}

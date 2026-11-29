@@ -1,4 +1,4 @@
-(function(){var D=[["l","xu.html","序"],["l","juan01.html","卷一"],["l","juan02.html","卷二"],["l","juan03.html","卷三"],["l","juan04.html","卷四"],["l","juan05.html","卷五"],["l","juan06.html","卷六"],["l","zengbu.html","增补"]];var t=document.querySelector('.toc.side');if(!t)return;var ul=t.querySelector('ul'),cur=t.getAttribute('data-cur'),tp=t.querySelector('template');
+(function(){var D=[["l","xu.html","序"],["l","juan01.html","卷一 书答"],["l","juan02.html","卷二 书答"],["l","juan03.html","卷三 杂述"],["l","juan04.html","卷四 杂述"],["l","juan05.html","卷五 读史"],["l","juan06.html","卷六 诗汇"],["l","zengbu.html","增补"]];var t=document.querySelector('.toc.side');if(!t)return;var ul=t.querySelector('ul'),cur=t.getAttribute('data-cur'),tp=t.querySelector('template');
 D.forEach(function(d){var li=document.createElement('li');
 if(d[0]==='g'){li.className='grp';li.textContent=d[1];}
 else if(d[0]==='x'){var s=document.createElement('span');s.textContent=d[1];li.appendChild(s);}

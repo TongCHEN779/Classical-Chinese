@@ -13,7 +13,7 @@
   },
   {
    "slug": "juan01",
-   "title": "卷一",
+   "title": "卷一 书答",
    "sections": 26,
    "source": {
     "title": "焚書/卷一",
@@ -24,7 +24,7 @@
   },
   {
    "slug": "juan02",
-   "title": "卷二",
+   "title": "卷二 书答",
    "sections": 51,
    "source": {
     "title": "焚書/卷二",
@@ -35,7 +35,7 @@
   },
   {
    "slug": "juan03",
-   "title": "卷三",
+   "title": "卷三 杂述",
    "sections": 37,
    "source": {
     "title": "焚書/卷三",
@@ -46,7 +46,7 @@
   },
   {
    "slug": "juan04",
-   "title": "卷四",
+   "title": "卷四 杂述",
    "sections": 54,
    "source": {
     "title": "焚書/卷四",
@@ -57,7 +57,7 @@
   },
   {
    "slug": "juan05",
-   "title": "卷五",
+   "title": "卷五 读史",
    "sections": 49,
    "source": {
     "title": "焚書/卷五",
@@ -68,7 +68,7 @@
   },
   {
    "slug": "juan06",
-   "title": "卷六",
+   "title": "卷六 诗汇",
    "sections": 147,
    "source": {
     "title": "焚書/卷六",
