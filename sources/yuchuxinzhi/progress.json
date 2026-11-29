@@ -1,0 +1,236 @@
+{
+ "pages": [
+  {
+   "slug": "xu",
+   "title": "序跋凡例",
+   "sections": 3,
+   "source": {
+    "title": "序跋凡例",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97",
+    "revision": "2200901",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan01",
+   "title": "卷一",
+   "sections": 8,
+   "source": {
+    "title": "虞初新志/卷一",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B701",
+    "revision": "2201092",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan02",
+   "title": "卷二",
+   "sections": 6,
+   "source": {
+    "title": "虞初新志/卷二",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B702",
+    "revision": "2201093",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan03",
+   "title": "卷三",
+   "sections": 8,
+   "source": {
+    "title": "虞初新志/卷三",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B703",
+    "revision": "10041224",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan04",
+   "title": "卷四",
+   "sections": 8,
+   "source": {
+    "title": "虞初新志/卷四",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B704",
+    "revision": "2619997",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan05",
+   "title": "卷五",
+   "sections": 9,
+   "source": {
+    "title": "虞初新志/卷五",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B705",
+    "revision": "2200900",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan06",
+   "title": "卷六",
+   "sections": 6,
+   "source": {
+    "title": "虞初新志/卷六",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B706",
+    "revision": "2245418",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan07",
+   "title": "卷七",
+   "sections": 9,
+   "source": {
+    "title": "虞初新志/卷七",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B707",
+    "revision": "2245442",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan08",
+   "title": "卷八",
+   "sections": 9,
+   "source": {
+    "title": "虞初新志/卷八",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B708",
+    "revision": "11122998",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan09",
+   "title": "卷九",
+   "sections": 8,
+   "source": {
+    "title": "虞初新志/卷九",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B709",
+    "revision": "2632951",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan10",
+   "title": "卷十",
+   "sections": 9,
+   "source": {
+    "title": "虞初新志/卷十",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B710",
+    "revision": "2632907",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan11",
+   "title": "卷十一",
+   "sections": 9,
+   "source": {
+    "title": "虞初新志/卷十一",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B711",
+    "revision": "2646324",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan12",
+   "title": "卷十二",
+   "sections": 7,
+   "source": {
+    "title": "虞初新志/卷十二",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B712",
+    "revision": "2632955",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan13",
+   "title": "卷十三",
+   "sections": 6,
+   "source": {
+    "title": "虞初新志/卷十三",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B713",
+    "revision": "2632997",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan14",
+   "title": "卷十四",
+   "sections": 7,
+   "source": {
+    "title": "虞初新志/卷十四",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B714",
+    "revision": "1546320",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan15",
+   "title": "卷十五",
+   "sections": 11,
+   "source": {
+    "title": "虞初新志/卷十五",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B715",
+    "revision": "2632946",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan16",
+   "title": "卷十六",
+   "sections": 10,
+   "source": {
+    "title": "虞初新志/卷十六",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B716",
+    "revision": "7904067",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan17",
+   "title": "卷十七",
+   "sections": 7,
+   "source": {
+    "title": "虞初新志/卷十七",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B717",
+    "revision": "2646383",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan18",
+   "title": "卷十八",
+   "sections": 30,
+   "source": {
+    "title": "虞初新志/卷十八",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B718",
+    "revision": "2635927",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan19",
+   "title": "卷十九",
+   "sections": 8,
+   "source": {
+    "title": "虞初新志/卷十九",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B719",
+    "revision": "1484000",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  },
+  {
+   "slug": "juan20",
+   "title": "卷二十",
+   "sections": 3,
+   "source": {
+    "title": "虞初新志/卷二十",
+    "url": "https://zh.wikisource.org/zh-hans/%E8%99%9E%E5%88%9D%E6%96%B0%E5%BF%97/%E5%8D%B720",
+    "revision": "2612314",
+    "text_sha256": "e25b1ac969c2e0249ea4a6caa9b056047da94a0fb7095ae17c2e814d955a9358"
+   }
+  }
+ ],
+ "book": "虞初新志"
+}

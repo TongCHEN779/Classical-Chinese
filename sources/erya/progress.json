@@ -1,0 +1,214 @@
+{
+ "pages": [
+  {
+   "slug": "p01",
+   "title": "释诂第一",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p02",
+   "title": "释言第二",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p03",
+   "title": "释训第三",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p04",
+   "title": "释亲第四",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p05",
+   "title": "释宫第五",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p06",
+   "title": "释器第六",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p07",
+   "title": "释乐第七",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p08",
+   "title": "释天第八",
+   "sections": 12,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p09",
+   "title": "释地第九",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p10",
+   "title": "释丘第十",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p11",
+   "title": "释山第十一",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p12",
+   "title": "释水第十二",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p13",
+   "title": "释草第十三",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p14",
+   "title": "释木第十四",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p15",
+   "title": "释蟲第十五",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p16",
+   "title": "释鱼第十六",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p17",
+   "title": "释鸟第十七",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p18",
+   "title": "释兽第十八",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  },
+  {
+   "slug": "p19",
+   "title": "释畜第十九",
+   "sections": 1,
+   "source": {
+    "title": "爾雅",
+    "url": "https://zh.wikisource.org/zh-hans/%E7%88%BE%E9%9B%85",
+    "revision": "9736004",
+    "text_sha256": "051f7b5d2303ba94ef4248d0b266f17db1d5048d85f828271254e662890fbdbb"
+   }
+  }
+ ],
+ "book": "尔雅"
+}
