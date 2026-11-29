@@ -16,7 +16,11 @@ PER = 150
 bad_all = False
 for pid in sys.argv[2:]:
     part = parts[pid]
-    want_secs = [ref[part['page']]['sections'][i] for i in part['sections']]
+    items = part.get('items') or [[i, 0, None] for i in part['sections']]
+    want_secs = []
+    for i, a_, b_ in items:
+        sec = ref[part['page']]['sections'][i]
+        want_secs.append({'title': sec['title'], 'lines': sec['lines'][a_:b_], 'first': a_ == 0})
     f = ROOT / 'src' / book / part['page'] / part['file']
     errs = []
     if not f.exists():
@@ -28,7 +32,9 @@ for pid in sys.argv[2:]:
         errs.append('节标题与快照不一致：' + str([s['title'] for s in secs])[:120])
     nnotes = 0
     for s, w in zip(secs, want_secs):
-        if not [x for x in s['intro'] if x.strip()]:
+        if w.get('first', True) and [x for x in s['intro'] if '待写' in x]:
+            errs.append(f'节“{s["title"]}”题解还是占位符“（待写）”')
+        if w.get('first', True) and not [x for x in s['intro'] if x.strip()]:
             errs.append(f'节“{s["title"]}”缺题解')
         got = []
         for c in s['chunks']:
@@ -45,7 +51,7 @@ for pid in sys.argv[2:]:
             parts_t = t.split('¦')
             if len(parts_t) != len(sents) or not all(x.strip() for x in parts_t):
                 errs.append(f'句数不符（原文 {len(sents)} 句，白话 {len(parts_t)} 句）：{o[:14]}')
-            elif [x for x, _t in build.split_pairs(o, t)] != sents and not any(re.fullmatch(r'[□〔〕\s。！？；，、“”‘’「」『』（）()]*', x) for x in sents):
+            elif [x for x, _t in build.split_pairs(o, t)] != sents and not any(re.fullmatch(r'[□〈〉〔〕《》\s。！？；，、：“”‘’「」『』（）()]*', x) for x in sents):
                 errs.append(f'会退回整段悬浮：{o[:14]}')      # 只含“□”的残句会被并回上一句，这种情况放过
             for n in c['notes']:
                 nnotes += 1

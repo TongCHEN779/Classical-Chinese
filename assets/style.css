@@ -86,6 +86,7 @@ body:has(.reading-layout:not(.solo)) header.top,body:has(.reading-layout:not(.so
 /* 正文 */
 .entry{padding-top:10px;scroll-margin-top:50px}
 .entry h3{font-size:22px;letter-spacing:.15em;margin:1.6em 0 .2em;display:flex;align-items:baseline;gap:.7em}
+.entry h3 .au{font-size:.6em;letter-spacing:0;font-weight:normal;color:var(--ed)}
 .entry h3 .no{font-size:13px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;line-height:1.6}
 .entry p{margin:.4em 0;text-indent:2em;text-align:justify}
 .s{cursor:help;border-radius:3px;transition:background .12s;

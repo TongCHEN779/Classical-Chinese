@@ -1,0 +1,159 @@
+{
+ "pages": [
+  {
+   "slug": "xu1",
+   "title": "序一",
+   "sections": 1,
+   "source": {
+    "title": "大唐西域記/序一",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/%E5%BA%8F%E4%B8%80",
+    "revision": "2323526",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "xu2",
+   "title": "序二",
+   "sections": 1,
+   "source": {
+    "title": "大唐西域記/序二",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/%E5%BA%8F%E4%BA%8C",
+    "revision": "7902380",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan01",
+   "title": "卷一 三十四国",
+   "sections": 35,
+   "source": {
+    "title": "大唐西域記/01",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/01",
+    "revision": "7902470",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan02",
+   "title": "卷二 三国",
+   "sections": 31,
+   "source": {
+    "title": "大唐西域記/02",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/02",
+    "revision": "7902356",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan03",
+   "title": "卷三 八国",
+   "sections": 35,
+   "source": {
+    "title": "大唐西域記/03",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/03",
+    "revision": "7902415",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan04",
+   "title": "卷四 十五国",
+   "sections": 32,
+   "source": {
+    "title": "大唐西域記/04",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/04",
+    "revision": "7902468",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan05",
+   "title": "卷五 六国",
+   "sections": 21,
+   "source": {
+    "title": "大唐西域記/05",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/05",
+    "revision": "7902429",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan06",
+   "title": "卷六 四国",
+   "sections": 35,
+   "source": {
+    "title": "大唐西域記/06",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/06",
+    "revision": "7902360",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan07",
+   "title": "卷七 五国",
+   "sections": 28,
+   "source": {
+    "title": "大唐西域記/07",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/07",
+    "revision": "7902427",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan08",
+   "title": "卷八 一国",
+   "sections": 27,
+   "source": {
+    "title": "大唐西域記/08",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/08",
+    "revision": "13473436",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan09",
+   "title": "卷九 一国",
+   "sections": 32,
+   "source": {
+    "title": "大唐西域記/09",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/09",
+    "revision": "7902365",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan10",
+   "title": "卷十 十七国",
+   "sections": 38,
+   "source": {
+    "title": "大唐西域記/10",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/10",
+    "revision": "7902411",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan11",
+   "title": "卷十一 二十三国",
+   "sections": 44,
+   "source": {
+    "title": "大唐西域記/11",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/11",
+    "revision": "7902419",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  },
+  {
+   "slug": "juan12",
+   "title": "卷十二 二十二国",
+   "sections": 46,
+   "source": {
+    "title": "大唐西域記/12",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/12",
+    "revision": "7902414",
+    "text_sha256": "9078e85f0b5547e227e75f46616a857bbf76cf41c8877aff43100222f4fca0f4"
+   }
+  }
+ ],
+ "book": "大唐西域记"
+}

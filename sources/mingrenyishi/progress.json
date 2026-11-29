@@ -1,0 +1,49 @@
+{
+ "pages": [
+  {
+   "slug": "juan01",
+   "title": "第一卷",
+   "sections": 25,
+   "source": {
+    "title": "名人軼事/1",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%90%8D%E4%BA%BA%E8%BB%BC%E4%BA%8B/1",
+    "revision": "814255",
+    "text_sha256": "4237259674507bbb5beb43a536f35b525f6fe1ad27ab0978ab8ea2201e164bc6"
+   }
+  },
+  {
+   "slug": "juan02",
+   "title": "第二卷",
+   "sections": 25,
+   "source": {
+    "title": "名人軼事/2",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%90%8D%E4%BA%BA%E8%BB%BC%E4%BA%8B/2",
+    "revision": "814259",
+    "text_sha256": "4237259674507bbb5beb43a536f35b525f6fe1ad27ab0978ab8ea2201e164bc6"
+   }
+  },
+  {
+   "slug": "juan03",
+   "title": "第三卷",
+   "sections": 24,
+   "source": {
+    "title": "名人軼事/3",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%90%8D%E4%BA%BA%E8%BB%BC%E4%BA%8B/3",
+    "revision": "814257",
+    "text_sha256": "4237259674507bbb5beb43a536f35b525f6fe1ad27ab0978ab8ea2201e164bc6"
+   }
+  },
+  {
+   "slug": "juan04",
+   "title": "第四卷",
+   "sections": 31,
+   "source": {
+    "title": "名人軼事/4",
+    "url": "https://zh.wikisource.org/zh-hans/%E5%90%8D%E4%BA%BA%E8%BB%BC%E4%BA%8B/4",
+    "revision": "2633039",
+    "text_sha256": "4237259674507bbb5beb43a536f35b525f6fe1ad27ab0978ab8ea2201e164bc6"
+   }
+  }
+ ],
+ "book": "名人轶事"
+}
