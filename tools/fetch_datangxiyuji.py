@@ -79,7 +79,7 @@ def main():
     for i in range(1, 13):
         url, body = get(f'{BASE}/{i:02d}')
         rev, secs = parse(body)
-        pages.append({'slug': f'juan{i:02d}', 'title': f'卷{cn(i)} {names[i - 1]}', 'url': url, 'revision': rev, 'sections': secs})
+        pages.append({'slug': f'juan{i:02d}', 'title': f'卷{cn(i)}（{names[i - 1]}）', 'url': url, 'revision': rev, 'sections': secs})
         time.sleep(0.5)
     text = '\n'.join(l for p in pages for s in p['sections'] for l in s['lines'])
     out = {'title': BASE, 'downloaded': datetime.now(timezone.utc).isoformat(timespec='seconds'),

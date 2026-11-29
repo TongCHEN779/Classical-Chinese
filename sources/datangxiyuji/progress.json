@@ -24,7 +24,7 @@
   },
   {
    "slug": "juan01",
-   "title": "卷一 三十四国",
+   "title": "卷一（三十四国）",
    "sections": 35,
    "source": {
     "title": "大唐西域記/01",
@@ -35,7 +35,7 @@
   },
   {
    "slug": "juan02",
-   "title": "卷二 三国",
+   "title": "卷二（三国）",
    "sections": 31,
    "source": {
     "title": "大唐西域記/02",
@@ -46,7 +46,7 @@
   },
   {
    "slug": "juan03",
-   "title": "卷三 八国",
+   "title": "卷三（八国）",
    "sections": 35,
    "source": {
     "title": "大唐西域記/03",
@@ -57,7 +57,7 @@
   },
   {
    "slug": "juan04",
-   "title": "卷四 十五国",
+   "title": "卷四（十五国）",
    "sections": 32,
    "source": {
     "title": "大唐西域記/04",
@@ -68,7 +68,7 @@
   },
   {
    "slug": "juan05",
-   "title": "卷五 六国",
+   "title": "卷五（六国）",
    "sections": 21,
    "source": {
     "title": "大唐西域記/05",
@@ -79,7 +79,7 @@
   },
   {
    "slug": "juan06",
-   "title": "卷六 四国",
+   "title": "卷六（四国）",
    "sections": 35,
    "source": {
     "title": "大唐西域記/06",
@@ -90,7 +90,7 @@
   },
   {
    "slug": "juan07",
-   "title": "卷七 五国",
+   "title": "卷七（五国）",
    "sections": 28,
    "source": {
     "title": "大唐西域記/07",
@@ -101,7 +101,7 @@
   },
   {
    "slug": "juan08",
-   "title": "卷八 一国",
+   "title": "卷八（一国）",
    "sections": 27,
    "source": {
     "title": "大唐西域記/08",
@@ -112,7 +112,7 @@
   },
   {
    "slug": "juan09",
-   "title": "卷九 一国",
+   "title": "卷九（一国）",
    "sections": 32,
    "source": {
     "title": "大唐西域記/09",
@@ -123,7 +123,7 @@
   },
   {
    "slug": "juan10",
-   "title": "卷十 十七国",
+   "title": "卷十（十七国）",
    "sections": 38,
    "source": {
     "title": "大唐西域記/10",
@@ -134,7 +134,7 @@
   },
   {
    "slug": "juan11",
-   "title": "卷十一 二十三国",
+   "title": "卷十一（二十三国）",
    "sections": 44,
    "source": {
     "title": "大唐西域記/11",
@@ -145,7 +145,7 @@
   },
   {
    "slug": "juan12",
-   "title": "卷十二 二十二国",
+   "title": "卷十二（二十二国）",
    "sections": 46,
    "source": {
     "title": "大唐西域記/12",

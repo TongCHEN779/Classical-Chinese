@@ -1,0 +1,134 @@
+{
+ "xu__1": {
+  "page": "xu",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    7
+   ]
+  ],
+  "chars": 1181
+ },
+ "juan01__1": {
+  "page": "juan01",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    34
+   ]
+  ],
+  "chars": 7187
+ },
+ "juan02__1": {
+  "page": "juan02",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    55
+   ]
+  ],
+  "chars": 12554
+ },
+ "juan03__1": {
+  "page": "juan03",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    51
+   ]
+  ],
+  "chars": 10981
+ },
+ "juan04__1": {
+  "page": "juan04",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    53
+   ]
+  ],
+  "chars": 9679
+ },
+ "juan05__1": {
+  "page": "juan05",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    55
+   ]
+  ],
+  "chars": 10689
+ },
+ "juan06__1": {
+  "page": "juan06",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    28
+   ]
+  ],
+  "chars": 7678
+ },
+ "juan07__1": {
+  "page": "juan07",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    28
+   ]
+  ],
+  "chars": 6779
+ },
+ "juan08__1": {
+  "page": "juan08",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    13
+   ]
+  ],
+  "chars": 8664
+ },
+ "juan09__1": {
+  "page": "juan09",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    58
+   ]
+  ],
+  "chars": 11766
+ },
+ "juan10__1": {
+  "page": "juan10",
+  "file": "01.txt",
+  "items": [
+   [
+    0,
+    0,
+    32
+   ]
+  ],
+  "chars": 6958
+ }
+}

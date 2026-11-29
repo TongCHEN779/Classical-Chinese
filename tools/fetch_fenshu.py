@@ -66,7 +66,7 @@ def main():
         t = f'{BASE}/卷{i}'
         url, body = get(t)
         rev, secs = parse(body)
-        pages.append({'slug': f'juan{i:02d}', 'title': f'卷{cn(i)}', 'url': url, 'revision': rev, 'sections': secs})
+        pages.append({'slug': f'juan{i:02d}', 'title': f'卷{cn(i)} ' + ['书答', '书答', '杂述', '杂述', '读史', '诗汇'][i - 1], 'url': url, 'revision': rev, 'sections': secs})
         time.sleep(0.5)
     url, body = get(f'{BASE}/增補')
     rev, secs = parse(body)
