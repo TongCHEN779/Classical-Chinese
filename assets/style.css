@@ -103,11 +103,9 @@ body:has(.reading-layout:not(.solo)) header.top,body:has(.reading-layout:not(.so
 .pager .off{color:var(--muted)}
 .pager{gap:10px 16px}
 .pager>:first-child{text-align:left}.pager>:last-child{text-align:right}
-@media (max-width:600px){
-  .pager{flex-wrap:wrap}
-  .pager>:first-child,.pager>:last-child{flex:1 1 0;min-width:0}
-  .pager>:nth-child(2){order:3;flex:0 0 100%;text-align:center;padding-top:4px}
-}
+.pager{flex-wrap:nowrap;align-items:baseline}
+.pager>:first-child,.pager>:last-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager>:nth-child(2){flex:none;text-align:center;white-space:nowrap}
 
 /* 悬浮白话 */
 #tip{position:fixed;z-index:10;max-width:min(440px,calc(100vw - 16px));padding:10px 14px;border-radius:8px;
