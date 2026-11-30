@@ -2161,6 +2161,9 @@ for _a, _an, _b, _bn in [("zibuyu", "子不语", "xuzibuyu", "续子不语"),
     TIJIE_LINKS.setdefault(_a, []).append(("续作", f"../{_b}/index.html", _bn))
     TIJIE_LINKS.setdefault(_b, []).append(("前作", f"../{_a}/index.html", _an))
 
+# 新石头记借《红楼梦》人物另写新事，非续书，只作“参见”
+TIJIE_LINKS.setdefault("xinshitouji", []).append(("参见", "../hongloumeng/index.html", "红楼梦（俞平伯评点）"))
+
 # 笑得好的网传版本：与初集、二集各只作“参见”
 for _k, _n, _w, _wn in [("xiaodehao1", "笑得好初集", "xiaodehao1w", "笑得好初集·网传版本"), ("xiaodehao2", "笑得好二集", "xiaodehao2w", "笑得好二集·网传版本")]:
     TIJIE_LINKS.setdefault(_k, []).append(("参见", f"../{_w}/index.html", _wn + "（底本之外的网传文字）"))
