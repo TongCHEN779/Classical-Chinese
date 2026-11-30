@@ -1663,6 +1663,22 @@ POETRY = {
     "zhongguoxianzaiji": _notes_spec("zhongguoxianzaiji", "中国现在记", "［清］李宝嘉"),
     "jinshinianguaixianzhuang": _notes_spec("jinshinianguaixianzhuang", "近十年之怪现状", "［清］吴趼人"),
     "huanhai": _notes_spec("huanhai", "宦海", "［清］张春帆"),
+    "yunyuyuan": _notes_spec("yunyuyuan", "霣玉怨", "［民国］李定夷"),
+    "xuehongleishi": _notes_spec("xuehongleishi", "雪鸿泪史", "［民国］徐枕亚"),
+    "leizhuyuan": _notes_spec("leizhuyuan", "泪珠缘", "［清］陈蝶仙"),
+    "xujiuweigui": _notes_spec("xujiuweigui", "九尾龟续集", "［民国］张春帆"),
+    "yulihun": _notes_spec("yulihun", "玉梨魂", "［民国］徐枕亚"),
+    "hutushijie": _notes_spec("hutushijie", "糊涂世界", "［清］茧叟"),
+    "zhandiyinghualu": _notes_spec("zhandiyinghualu", "战地莺花录", "［民国］李涵秋"),
+    "xuhaishangfanhuameng": _notes_spec("xuhaishangfanhuameng", "续海上繁华梦", "［清］孙家振"),
+    "haishangfanhuameng": _notes_spec("haishangfanhuameng", "海上繁华梦", "［清］孙家振"),
+    "shiweigui": _notes_spec("shiweigui", "十尾龟", "［清］陆士谔"),
+    "nieyuanjing": _notes_spec("nieyuanjing", "孽冤镜", "［民国］吴双热"),
+    "xinshitouji": _notes_spec("xinshitouji", "新石头记", "［清］吴趼人"),
+    "zhenzhubo": _notes_spec("zhenzhubo", "珍珠舶", "［清］鸳湖烟水散人"),
+    "huanhaishengchenlu": _notes_spec("huanhaishengchenlu", "宦海升沉录", "［清］黄世仲"),
+    "damabian": _notes_spec("damabian", "大马扁", "［清］黄世仲"),
+    "taixianmangao": _notes_spec("taixianmangao", "太仙漫稿", "［清］韩邦庆"),
     "wudaishipinghua": _wudaishipinghua_spec(),
     "xingshiyinyuan": _notes_spec("xingshiyinyuan", "醒世姻缘传", "［清］西周生"),
     "qiludeng": _texts_spec("qiludeng", "歧路灯", "［清］李绿园", groups=True),
@@ -1965,6 +1981,22 @@ BOOK_INTRO = {
     "huodiyu": "李宝嘉的晚清小说，四十三回各写一桩案件或一类衙门弊端，从讼师、书办、差役到典史、管狱，揭露州县官场的敲诈与酷虐。",
     "zhongguoxianzaiji": "李宝嘉的晚清小说，十二回写新政前后各地官员的钻营、捐输、办学堂与练新军，讽刺借新政牟利的官场。",
     "jinshinianguaixianzhuang": "吴趼人的晚清小说，传世二十回，写清末官场、商场与新旧交替中的怪事，是未完之作。",
+    "taixianmangao": "韩邦庆的文言短篇与杂文集，含传奇、笔记、寓言等十二篇，原载《海上奇书》，另四篇辑自亚东本《海上花》附录。",
+    "damabian": "黄小配的晚清小说，十六回写康有为从科场失意、骗人敛财，到戊戌政变前后的种种行径，立场讥讽。",
+    "huanhaishengchenlu": "黄小配的晚清小说，二十二回以袁世凯仕途为线，写从入李鸿章幕府、朝鲜事务、小站练兵、戊戌政变到被迫归隐的经过。",
+    "zhenzhubo": "清代世情小说，六卷十八回，写松江赵相结交蒋云、托母妻照看反遭其害，另有金生、谢宾又、东方生等人的奇遇姻缘。",
+    "xinshitouji": "吴趼人的晚清科幻与社会政治小说，四十回写贾宝玉出家后重回人间，先逛上海、遇义和团，后入“文明境界”游历。",
+    "nieyuanjing": "吴双热的民初骈散相间哀情小说，二十四章写王可青与薛环娘订情，因父命另娶、家庭专制而双双殉情。",
+    "shiweigui": "陆士谔的清末民初小说，四十回写永康富户费春泉初到上海，受骗、嫖赌，并及洋场、买办、官场与会党的种种丑态。",
+    "haishangfanhuameng": "孙家振的清末小说，初集三十回，写青年杜少牧随友游沪，沉迷花界、赌局，几经骗局与风月纠葛。",
+    "xuhaishangfanhuameng": "孙家振续写《海上繁华梦》，写刘药荪、戚祖诒、邢蕙春等人，描写清末民初上海租界的嫖赌、骗局与世相。",
+    "zhandiyinghualu": "李涵秋的民初言情小说，二十四回以福建林赛姑为线，写她在南北战事中与方钧、赵珏等人的离合聚散，题“爱国小说”。",
+    "hutushijie": "晚清官场谴责小说，十二回写湖南、京城、广东、四川等地候补官员的钻营、行贿与世态。",
+    "yulihun": "徐枕亚的骈体哀情小说，写何梦霞与寡妇梨影、筠倩之间的情事。",
+    "xujiuweigui": "张春帆续《九尾龟》前书的民国章回小说，一百九十二回，写章秋谷回上海后嫖界、官场之外，兼及辛亥革命前后的各地时局。",
+    "leizhuyuan": "天虚我生（陈蝶仙）的清末长篇小说，写杭州秦府公子宝珠与表姊妹婉香等人的情事，及秦、叶、石诸家的盛衰。",
+    "xuehongleishi": "徐枕亚据《玉梨魂》同一故事改写的日记体骈文小说，以何梦霞日记写其与梨影、筠倩的情事，每章附作者评语。",
+    "yunyuyuan": "李定夷的民初言情小说，三十回写刘绮斋与史霞卿沪上相识订情，遭庶母与父亲阻挠，霞卿殉情，绮斋东渡归葬。",
     "huanhai": "张春帆的晚清小说，二十回写官场中人的谋缺、候补、升沉与官眷生活，借一人一家的遭际铺开宦海百态。",
     "wudaishipinghua": "宋代讲史话本，不著撰人，演说五代梁、唐、晋、汉、周的史事，各代史话分上下两卷，原共十卷，梁史、汉史的下卷已散佚。",
     "xingshiyinyuan": "清西周生所作长篇世情小说，一百回，写两世因果与夫妇家庭的恩怨，使用大量山东方言。",
@@ -2123,6 +2155,8 @@ for _a, _an, _b, _bn in [("zibuyu", "子不语", "xuzibuyu", "续子不语"),
                          ("laocanyouji", "老残游记", "laocanyoujixuji", "老残游记续集"),
                          ("xuanguailu", "玄怪录", "xuxuanguailu", "续玄怪录"),
                          ("xiaodehao1", "笑得好初集", "xiaodehao2", "笑得好二集"),
+                         ("jiuweigui", "九尾龟", "xujiuweigui", "九尾龟续集"),
+                         ("haishangfanhuameng", "海上繁华梦", "xuhaishangfanhuameng", "续海上繁华梦"),
                          ("chuke", "初刻拍案惊奇", "erke", "二刻拍案惊奇")]:
     TIJIE_LINKS.setdefault(_a, []).append(("续作", f"../{_b}/index.html", _bn))
     TIJIE_LINKS.setdefault(_b, []).append(("前作", f"../{_a}/index.html", _an))
@@ -2321,7 +2355,7 @@ def parse_poems(paths):
 YEAR_LEAD = re.compile(r"^((?:宋|金)?(?:徽宗|钦宗|高宗|孝宗|光宗|宁宗)?(?:宣和|靖康|建炎|绍兴|隆兴|乾道|淳熙|绍熙|庆元|嘉泰|开禧|嘉定)?(?:[一二三四五六七八九十]+|元)年(?:[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]?)?)")      # 瓯北诗话·陆放翁年谱的纪年
 DRAMA = re.compile(r"(〔[^〕]*〕|【[^】]*】)")
 # 只有题解与注释、不设白话的书（原文本身是白话或半白话）
-NOTES_ONLY = {"wenmingxiaoshi", "huodiyu", "zhongguoxianzaiji", "jinshinianguaixianzhuang", "huanhai", "xiaodehao1w", "xiaodehao2w", "guosetianxiang", "taowuxianping", "dongduji", "xiaodehao1", "xiaodehao2", "huanxiyuanjia", "dongyouji", "xiaozan", "qingpingshantang", "yinshuici", "yujiaoli", "pingshanlengyan", "haoqiuzhuan", "shenghuameng", "wudaishipinghua", "jiaohongji", "fengshenyanyi", "dongzhoulieguozhi", "qingshi", "gujintangai", "sanxiawuyi", "liushizhongqu", "jiandengxinhua", "jiandengyuhua", "xingshiyinyuan", "guwangyan", "huayuehen", "haishanghualiezhuan", "qiludeng", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi"}
+NOTES_ONLY = {"yunyuyuan", "xuehongleishi", "leizhuyuan", "xujiuweigui", "yulihun", "hutushijie", "zhandiyinghualu", "xuhaishangfanhuameng", "haishangfanhuameng", "shiweigui", "nieyuanjing", "xinshitouji", "zhenzhubo", "huanhaishengchenlu", "damabian", "taixianmangao", "wenmingxiaoshi", "huodiyu", "zhongguoxianzaiji", "jinshinianguaixianzhuang", "huanhai", "xiaodehao1w", "xiaodehao2w", "guosetianxiang", "taowuxianping", "dongduji", "xiaodehao1", "xiaodehao2", "huanxiyuanjia", "dongyouji", "xiaozan", "qingpingshantang", "yinshuici", "yujiaoli", "pingshanlengyan", "haoqiuzhuan", "shenghuameng", "wudaishipinghua", "jiaohongji", "fengshenyanyi", "dongzhoulieguozhi", "qingshi", "gujintangai", "sanxiawuyi", "liushizhongqu", "jiandengxinhua", "jiandengyuhua", "xingshiyinyuan", "guwangyan", "huayuehen", "haishanghualiezhuan", "qiludeng", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi"}
 STAGE_BOOKS = {"changshengdian", "xixiangji", "taohuashan", "qiangtoumashang", "qiannulihun", "guanhanqing", "zhaoshigu", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi", "mudanting", "liushizhongqu"}
 # 科白、脚色用圆括号标注的剧本（桃花扇，以及维基文库上一批元杂剧、六十种曲）：括号内同样显示为小字灰体
 PAREN_STAGE_BOOKS = {"taohuashan", "jianfubei", "likuifujing", "kanqiannu", "qiuhuxiqi", "wangcandenglou", "chenzhoudimi", "liushizhongqu"}
@@ -2878,6 +2912,16 @@ INITIAL.setdefault("焚", "F")
 INITIAL.setdefault("长", "C")
 INITIAL.setdefault("名", "M")
 INITIAL.setdefault("大", "D")
+INITIAL.setdefault("霣", "Y")
+INITIAL.setdefault("雪", "X")
+INITIAL.setdefault("泪", "L")
+INITIAL.setdefault("九", "J")
+INITIAL.setdefault("糊", "H")
+INITIAL.setdefault("战", "Z")
+INITIAL.setdefault("十", "S")
+INITIAL.setdefault("孽", "N")
+INITIAL.setdefault("珍", "Z")
+INITIAL.setdefault("太", "T")
 INITIAL.setdefault("中", "Z")
 INITIAL.setdefault("佛", "F")
 INITIAL.update({"二": "E", "公": "G", "了": "L", "棋": "Q", "朱": "Z"})
