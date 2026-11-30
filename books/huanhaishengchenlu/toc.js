@@ -1,0 +1,7 @@
+(function(){var D=[["l","xu.html","黄序"],["l","p001.html","第一回 游天津爵臣征幕府 入京华勋裔晋道台"],["l","p002.html","第二回 入京华群僚开大会 监朝鲜使节趱遥程"],["l","p003.html","第三回 电天津请兵平乱党 宴华园别友出京门"],["l","p004.html","第四回 策军情袁氏返国 争韩政清日交兵"],["l","p005.html","第五回 练军营袁道拜私恩 改电文革员遭重谴"],["l","p006.html","第六回 谈新政袁氏擢侍郎 发私谋荣相兴党祸"],["l","p007.html","第七回 立阿哥天子入瀛台 革枢臣党人临菜市"],["l","p008.html","第八回 发伊犁送友论交情 附端王积仇腾谤语"],["l","p009.html","第九回 勘参案上房通贿赂 蓄异志南省括资财"],["l","p010.html","第十回 剿团党抚臣陈左道 堕欲海相国入迷途"],["l","p011.html","第十一回 立盟约疆臣抗伪命 奖殊勋抚帅授兼圻"],["l","p012.html","第十二回 离东岛返国谒疆臣 入北洋督衙擒刺客"],["l","p013.html","第十三回 纵刺客赠款南归 对强邻观兵中立"],["l","p014.html","第十四回 兴党祸廿人流血 论中立诸将纪功"],["l","p015.html","第十五回 疚家庭介弟陈书 论国仇学生寄柬"],["l","p016.html","第十六回 憾黄泉美人悲薄命 赎青楼属吏献娇姿"],["l","p017.html","第十七回 争内阁藩邸击疆臣 谋抚院道台献歌妓"],["l","p018.html","第十八回 入枢垣疆吏卸兵权 出京门美人悲薄幸"],["l","p019.html","第十九回 息风谣购枪惊各使 被谗言具表卸兼差"],["l","p020.html","第二十回 庆生辰兰弟拜兰兄 筹借款国民责国贼"],["l","p021.html","第二十一回 遭大丧袁尚书入卫 拒借款汪大燮出差"],["l","p022.html","第二十二回 请训政铁良惑宫禁 遭谗言袁氏遁山林"]];var t=document.querySelector('.toc.side');if(!t)return;var ul=t.querySelector('ul'),cur=t.getAttribute('data-cur'),tp=t.querySelector('template');
+D.forEach(function(d){var li=document.createElement('li');
+if(d[0]==='g'){li.className='grp';li.textContent=d[1];}
+else if(d[0]==='x'){var s=document.createElement('span');s.textContent=d[1];li.appendChild(s);}
+else{var a=document.createElement('a');a.href=d[1];a.innerHTML=d[2];li.appendChild(a);
+if(d[1]===cur){li.className='cur';a.setAttribute('aria-current','page');if(tp)li.appendChild(tp.content.cloneNode(true));}}
+ul.appendChild(li);});})();
