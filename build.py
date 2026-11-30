@@ -194,14 +194,21 @@ def _locate_note(texts, note, p0, pos0):
     return None
 
 
-def anchor_notes(texts, notes):
-    """返回 (锚点列表, 按正文位置排序后的注释)。锚点 = (段号, 词语末尾位置)；找不到词语的注释锚点为 None，排在最后。"""
+def anchor_notes(texts, notes, raw=None):
+    """返回 (锚点列表, 按正文位置排序后的注释)。锚点 = (段号, 词语末尾位置)；找不到词语的注释锚点为 None，排在最后。
+    raw：未遮掉行内批语的原段（红楼梦）；词语只出现在行内批语里时，注释记号落在该批语之前。"""
     if not notes or not texts:
         return [], list(notes)
     found, cur = [], (0, 0)
     ANCHOR_STATS["notes"] += len(notes)
     for i, note in enumerate(notes):
         hit = _locate_note(texts, note, *cur)
+        if not hit and raw:
+            h2 = _locate_note(raw, note, 0, 0)
+            if h2:
+                st = raw[h2[0]].rfind("【", 0, h2[1])
+                if st >= 0:
+                    hit = (h2[0], st)
         if hit:
             cur = hit
         found.append((hit, i))
@@ -2527,6 +2534,29 @@ def overlay_notes(bslug, slug, secs):
             raise AssertionError((bslug, slug, "注的词语不在本回原文里", word))
 
 
+def relocate_notes(bslug, secs):
+    """注释词语不在所属段、却在同页别的段里出现时，把注释挪到出现该词语的段（由近及远，最远 8 段），
+    免得记号被丢到本段段尾。词语在本段白话里、或词语太短（单字）的不挪。"""
+    chunks = [c for s_ in secs for c in s_["chunks"] if "o" in c]
+
+    def view(c):
+        return re.sub(r"【[^】]*】", lambda m_: "\x00" * len(m_.group()), c["o"]) if bslug == "hongloumeng" else c["o"]
+    for ci, c in enumerate(chunks):
+        keep = []
+        for n in c["notes"]:
+            terms = _note_terms(n)
+            if not terms or len(terms[0]) < 2 or _locate_note([view(c)], n, 0, 0) is not None or (c.get("t") and any(t in c["t"] for t in terms)):
+                keep.append(n)
+                continue
+            for k in [x for d_ in range(1, 9) for x in (ci + d_, ci - d_) if 0 <= x < len(chunks)]:        # 先后文、后前文，由近及远，最远 8 段
+                if _locate_note([view(chunks[k])], n, 0, 0) is not None:
+                    chunks[k]["notes"].append(n)
+                    break
+            else:
+                keep.append(n)
+        c["notes"] = keep
+
+
 def overlay_gloss(bslug, slug, secs):
     """给只有原文页的书叠加逐句白话：sources/<书>/gloss/<页>__<起始段号>.json = {"start": 起始段号, "白话": ["句白话¦句白话", ...]}，
     每个元素对应该页第 start+k 个原文段（段序同 tools/gloss_book.py show 所列），段内每个以。！？；结束的原文句对应一句，¦ 分隔。"""
@@ -2589,6 +2619,7 @@ def build_poetry(bslug, spec):
         secs = parse_poems(files)
         overlay_notes(bslug, slug, secs)
         overlay_gloss(bslug, slug, secs)
+        relocate_notes(bslug, secs)
         _SPLIT_CFG["mask_notes"] = bslug == "hongloumeng"
         stage_book = bslug if bslug in STAGE_BOOKS and (bslug != "taohuashan" or slug.startswith("p")) else None
         if (bslug, slug) == ("erke", "040"):
@@ -2663,7 +2694,7 @@ def build_poetry(bslug, spec):
                 if src_marks:
                     anchors, chunk_notes = [], ch["notes"]
                 else:
-                    anchors, chunk_notes = anchor_notes([re.sub(r"【[^】]*】", lambda m_: "\x00" * len(m_.group()), ch["o"]) if bslug == "hongloumeng" else ch["o"]], ch["notes"])      # 红楼梦：行内批语里的字不作注释词语的定位对象
+                    anchors, chunk_notes = anchor_notes([re.sub(r"【[^】]*】", lambda m_: "\x00" * len(m_.group()), ch["o"]) if bslug == "hongloumeng" else ch["o"]], ch["notes"], [ch["o"]] if bslug == "hongloumeng" else None)      # 红楼梦：行内批语里的字不作注释词语的定位对象
                 at = [a[1] for a in anchors if a is not None]
                 tail = sum(1 for a in anchors if a is None)
                 is_p = ch.get("verse") or bool(bslug in ("huayuehen", "chanzhenyishi") and hyh_verse(ch["o"], prev_poem)) or bool(bslug != "huayuehen" and spec.get("center_poems") and not (bslug == "hongloumeng" and not slug.isdigit()) and ch["t"] is None and is_poem(ch["o"], prev_o, prev_poem, chunks_[ci + 1]["o"] if ci + 1 < len(chunks_) and "o" in chunks_[ci + 1] else ""))
