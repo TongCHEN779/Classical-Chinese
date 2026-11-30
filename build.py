@@ -1663,7 +1663,7 @@ POETRY = {
     "zhongguoxianzaiji": _notes_spec("zhongguoxianzaiji", "中国现在记", "［清］李宝嘉"),
     "jinshinianguaixianzhuang": _notes_spec("jinshinianguaixianzhuang", "近十年之怪现状", "［清］吴趼人"),
     "huanhai": _notes_spec("huanhai", "宦海", "［清］张春帆"),
-    "yunyuyuan": _notes_spec("yunyuyuan", "霣玉怨", "［民国］李定夷"),
+    "yunyuyuan": _notes_spec("yunyuyuan", "陨玉怨", "［民国］李定夷"),
     "xuehongleishi": _notes_spec("xuehongleishi", "雪鸿泪史", "［民国］徐枕亚"),
     "leizhuyuan": _notes_spec("leizhuyuan", "泪珠缘", "［清］陈蝶仙"),
     "xujiuweigui": _notes_spec("xujiuweigui", "九尾龟续集", "［民国］张春帆"),
@@ -2667,7 +2667,7 @@ def build_poetry(bslug, spec):
                 at = [a[1] for a in anchors if a is not None]
                 tail = sum(1 for a in anchors if a is None)
                 is_p = ch.get("verse") or bool(bslug in ("huayuehen", "chanzhenyishi") and hyh_verse(ch["o"], prev_poem)) or bool(bslug != "huayuehen" and spec.get("center_poems") and not (bslug == "hongloumeng" and not slug.isdigit()) and ch["t"] is None and is_poem(ch["o"], prev_o, prev_poem, chunks_[ci + 1]["o"] if ci + 1 < len(chunks_) and "o" in chunks_[ci + 1] else ""))
-                poem = (" poem cen" if bslug in ("taohuashan", "classic_list", "yinshuici", "taoyuanmingji", "shenghuameng") else " poem") if is_p else ""
+                poem = (" poem cen" if bslug in ("taohuashan", "classic_list", "yinshuici", "taoyuanmingji", "shenghuameng", "leizhuyuan") else " poem") if is_p else ""
                 prev_o, prev_poem = ch["o"], is_p
                 if bslug == "hongloumeng" and slug in ("xuyan", "bianyan") and is_p:      # 序言、弁言里引用的书中语句：与诗词同宽、灰体、靠左
                     pstyle += " qt"
@@ -2915,7 +2915,7 @@ INITIAL.setdefault("焚", "F")
 INITIAL.setdefault("长", "C")
 INITIAL.setdefault("名", "M")
 INITIAL.setdefault("大", "D")
-INITIAL.setdefault("霣", "Y")
+INITIAL.setdefault("陨", "Y")
 INITIAL.setdefault("雪", "X")
 INITIAL.setdefault("泪", "L")
 INITIAL.setdefault("九", "J")

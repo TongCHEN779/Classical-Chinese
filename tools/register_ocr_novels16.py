@@ -43,20 +43,20 @@ META = {
     "taixianmangao": ("太仙漫稿", "［清］韩邦庆", "韩邦庆的文言短篇与杂文集，含传奇、笔记、寓言等十二篇，原载《海上奇书》，另四篇辑自亚东本《海上花》附录。",
                       "据《中国近代小说大系·海上花列传、太仙漫稿》合册（百花洲文艺出版社，1993 年）OCR 整理，署“花也怜侬”，前有例言，共十二篇，各篇图说已去掉。", "篇"),
     "yulihun": ("玉梨魂", "［民国］徐枕亚", "徐枕亚的骈体哀情小说，写何梦霞与寡妇梨影、筠倩之间的情事。",
-                "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、霣玉怨合册（百花洲文艺出版社，1993 年）OCR 整理。", "章"),
+                "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、陨玉怨合册（百花洲文艺出版社，1993 年）OCR 整理。", "章"),
     "xuehongleishi": ("雪鸿泪史", "［民国］徐枕亚", "徐枕亚据《玉梨魂》同一故事改写的日记体骈文小说，以何梦霞日记写其与梨影、筠倩的情事，每章附作者评语。",
-                      "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、霣玉怨合册（百花洲文艺出版社，1993 年；金曾琴校点，底本为 1915 年小说丛报社版）OCR 整理，署“东海三郎枕亚氏著”。日记体，按章分，章末作者自评以“〔评〕”起头保留；前有自序与序十篇、例言、题词，后有题跋三篇。", "章"),
+                      "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、陨玉怨合册（百花洲文艺出版社，1993 年；金曾琴校点，底本为 1915 年小说丛报社版）OCR 整理，署“东海三郎枕亚氏著”。日记体，按章分，章末作者自评以“〔评〕”起头保留；前有自序与序十篇、例言、题词，后有题跋三篇。", "章"),
     "nieyuanjing": ("孽冤镜", "［民国］吴双热", "吴双热的民初骈散相间哀情小说，二十四章写王可青与薛环娘订情，因父命另娶、家庭专制而双双殉情。",
-                    "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、霣玉怨合册（百花洲文艺出版社，1993 年；孔沂澜校点）OCR 整理，署“双热著”，自序署民国二年十二月；前有序六篇、自序、题诗、题词、楔子，后有题跋。", "章"),
-    "yunyuyuan": ("霣玉怨", "［民国］李定夷", "李定夷的民初言情小说，三十回写刘绮斋与史霞卿沪上相识订情，遭庶母与父亲阻挠，霞卿殉情，绮斋东渡归葬。",
-                  "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、霣玉怨合册（百花洲文艺出版社，1993 年；金曾琴校点）OCR 整理，序署民国元年、三年；前有序三篇、题词，后有评语与后序。", "回"),
+                    "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、陨玉怨合册（百花洲文艺出版社，1993 年；孔沂澜校点）OCR 整理，署“双热著”，自序署民国二年十二月；前有序六篇、自序、题诗、题词、楔子，后有题跋。", "章"),
+    "yunyuyuan": ("陨玉怨", "［民国］李定夷", "李定夷的民初言情小说，三十回写刘绮斋与史霞卿沪上相识订情，遭庶母与父亲阻挠，霞卿殉情，绮斋东渡归葬。",
+                  "据《中国近代小说大系》玉梨魂、雪鸿泪史、孽冤镜、陨玉怨合册（百花洲文艺出版社，1993 年；金曾琴校点）OCR 整理，序署民国元年、三年；前有序三篇、题词，后有评语与后序。", "回"),
     "xinshitouji": ("新石头记", "［清］吴趼人", "吴趼人的晚清科幻与社会政治小说，四十回写贾宝玉出家后重回人间，先逛上海、遇义和团，后入“文明境界”游历。",
                     "据《中国近代小说大系·近十年之怪现状、新石头记、糊涂世界、两晋演义》（苏越校点）OCR 整理，四十回，无序跋，回目以正文为准。", "回"),
     "hutushijie": ("糊涂世界", "［清］茧叟", "晚清官场谴责小说，十二回写湖南、京城、广东、四川等地候补官员的钻营、行贿与世态。",
                    "据《中国近代小说大系·近十年之怪现状、新石头记、糊涂世界、两晋演义》OCR 整理，序署“茧叟”，十二回，序的后半在底本 OCR 里缺失，第九回缺一页，原文如此。", "回"),
 }
 INIT = {"十": "S", "珍": "Z", "海": "H", "续": "X", "九": "J", "大": "D", "宦": "H", "战": "Z", "泪": "L", "太": "T", "玉": "Y",
-        "雪": "X", "孽": "N", "霣": "Y", "新": "X", "糊": "H"}
+        "雪": "X", "孽": "N", "陨": "Y", "新": "X", "糊": "H"}
 
 
 def build_files(slug):
@@ -68,7 +68,16 @@ def build_files(slug):
             continue
         lines = f.read_text(encoding="utf8").splitlines()
         assert lines[0].startswith("# "), (slug, d.name)
-        pages.append((d.name, lines[0][2:].strip(), [ln[2:] for ln in lines[1:] if ln[:2] in ("原：", "诗：")]))
+        secs, cur = [], None
+        for ln in lines:
+            if ln.startswith("# "):
+                cur = {"title": ln[2:].strip(), "paras": []}
+                secs.append(cur)
+            elif ln[:2] in ("原：", "诗："):
+                cur["paras"].append(ln[2:])
+        tf = ROOT / "sources" / slug / "titles.json"
+        titles = json.loads(tf.read_text(encoding="utf8")) if tf.exists() else {}
+        pages.append((d.name, titles.get(d.name, secs[0]["title"]), secs))
 
     def key(p):
         s = p[0]
@@ -90,18 +99,20 @@ def build_files(slug):
     out_pages, cat = [], []
     for s, t, paras in allp:
         g = None
+        if slug == "zhenzhubo" and re.fullmatch(r"p\d+", s):      # 六卷，每卷三回：卷名作灰体组名
+            g = "卷" + cn((int(s[1:]) - 1) // 3 + 1)
         if n_body >= 40 and re.fullmatch(r"p\d+", s):
             k = int(s[1:])
             a = (k - 1) // 10 * 10 + 1
             g = f"第{cn(a)}{unit}至第{cn(min(a + 9, n_body))}{unit}"
         out_pages.append([s, t, g])
         cat.append({"slug": s, "title": t, "head": "", "url": "", "revision": "", "heads": [],
-                    "sections": [{"title": t, "level": 3, "path": [], "author": "", "paragraphs": paras}]})
+                    "sections": [{"title": x["title"], "level": 3, "path": [], "author": "", "paragraphs": x["paras"]} for x in paras]})
     sd = ROOT / "sources" / slug
     sd.mkdir(parents=True, exist_ok=True)
     (sd / "chapters.json").write_text(json.dumps(cat, ensure_ascii=False, indent=1), encoding="utf8")
     (sd / "pages.json").write_text(json.dumps(out_pages, ensure_ascii=False), encoding="utf8")
-    chars = sum(len(x) for _s, _t, ps in allp for x in ps)
+    chars = sum(len(y) for _s, _t, ps in allp for x in ps for y in x["paras"])
     (sd / "README.md").write_text(
         f"# {title}\n\n- 作者：{author}\n- 底本：{note}\n- 整理：文字据书籍扫描件识别（OCR），尚未逐字校对；去掉封面、版权页、丛书说明、目录、页眉页脚、校点者的校勘记与页脚注；"
         f"“自已”一律改“自己”；校点者的更正括注取更正后的字；OCR 存疑字保留原样。题解与注释为本站自撰，写在 `notes/` 下。\n- 共 {len(allp)} 页，约 {chars:,} 字。\n",
