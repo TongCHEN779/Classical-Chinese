@@ -1,6 +1,6 @@
 # 红楼梦（俞平伯评点）整回对照原书、改站内文本
 
-项目根 /Users/tchen/Documents/Github/Classical-Chinese。原书扫描件：第1–36回在 `/Users/tchen/Documents/私人书库/红楼梦（俞平伯评点上）.pdf`，第37回起在同目录 `红楼梦（俞平伯评点中）.pdf`（任务说明会指明用哪一册；只有图像；用 pymupdf 渲染后用 Read 看图：`pymupdf.open(路径)[p-1].get_pixmap(matrix=pymupdf.Matrix(2.6,2.6)).save(png)`，p 是 PDF 页码，png 存到你自己的 scratchpad 子目录，文件名带回号）。站内文本 `src/hongloumeng/0NN/01.txt`。任务说明给出你负责的回号和 PDF 页范围（回首页有“第N回”大标题、上方约四分之一空白；范围可能前后差 1–2 页，先看首页和末页确认）。
+项目根 /Users/tchen/Documents/Github/Classical-Chinese。原书扫描件：第1–36回在 `/Users/tchen/Documents/私人书库/红楼梦（俞平伯评点上）.pdf`，第37–71回在同目录 `红楼梦（俞平伯评点中）.pdf`，第72回起在同目录 `红楼梦（俞平伯评点下）.pdf`（任务说明会指明用哪一册；只有图像；用 pymupdf 渲染后用 Read 看图：`pymupdf.open(路径)[p-1].get_pixmap(matrix=pymupdf.Matrix(2.6,2.6)).save(png)`，p 是 PDF 页码，png 存到你自己的 scratchpad 子目录，文件名带回号）。站内文本 `src/hongloumeng/0NN/01.txt`。任务说明给出你负责的回号和 PDF 页范围（回首页有“第N回”大标题、上方约四分之一空白；范围可能前后差 1–2 页，先看首页和末页确认）。
 
 ## 站内文本格式
 第一行 `# 第N回 …`（回目，不改）。其后每行是：
