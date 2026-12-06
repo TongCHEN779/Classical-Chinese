@@ -1817,6 +1817,7 @@ POETRY = {
     "mudanting": _mudanting_spec(),
     "hongloumeng": _hongloumeng_spec(),
     "shitouji": _shitouji_spec(),
+    "wushishitouji": _notes_spec("wushishitouji", "吴氏石头记增删试评本", "［清］曹雪芹"),
     "lengyanguan": _plain_novel_spec("lengyanguan", "冷眼观", "［清］王浚卿", "回", 30),
     "jieyuhui": _plain_novel_spec("jieyuhui", "劫余灰", "［清］吴趼人", "回", 16),
     "houguanchang": _plain_novel_spec("houguanchang", "后官场现形记", "［清］许优民", "回", 8),
@@ -2133,6 +2134,7 @@ BOOK_INTRO = {
     "laocanyouji": "刘鹗的晚清小说，以游医老残在山东的见闻串起济南风物、黄河水患与官府冤狱。",
     "hongloumeng": "中国古典长篇小说的巅峰，全一百二十回，写贾、史、王、薛四大家族的兴衰与宝黛爱情悲剧；前八十回据陕西师范大学出版社《红楼梦：俞平伯评点》，附俞平伯校勘记与各本脂评。",
     "shitouji": "《红楼梦》的早期脂评抄本，合庚辰、己卯、甲戌诸本，存八十回，并录脂砚斋等人的批语。",
+    "wushishitouji": "《红楼梦》的一种旧钞本传本，存第八十一至一百零八回，续接前八十回，写贾府抄家、群芳离散的结局，书末附前八十回异文。",
     "shiji": "西汉司马迁所著的第一部纪传体通史，分本纪、表、书、世家、列传，共一百三十卷。",
     "shishuo": "记述东汉末至东晋名士言行的笔记小说，分德行、言语、政事、文学等三十六门，一千余则，语言隽永，是魏晋风度的代表读物。",
     "guwenguanzhi": "清人选编的古文选本，自先秦至明代共二百二十二篇，分十二卷，为古文入门的经典读本。",
@@ -2152,7 +2154,8 @@ for _k, _v in POETRY.items():
 
 TIJIE_LINKS = {"zhouyi": [("在线占卜", "https://tongchen779.github.io/Yi-Ching/")],
                "hongloumeng": [("早期抄本", "../shitouji/index.html", "脂砚斋重评石头记")],
-               "shitouji": [("数字化本", "../hongloumeng/index.html", "红楼梦（俞平伯评点）")]}
+               "shitouji": [("数字化本", "../hongloumeng/index.html", "红楼梦（俞平伯评点）"), ("续书", "../wushishitouji/index.html", "吴氏石头记增删试评本")],
+               "wushishitouji": [("参见", "../shitouji/index.html", "脂砚斋重评石头记")]}
 # 前作与续作互相链接：简介最后各加一行
 for _a, _an, _b, _bn in [("zibuyu", "子不语", "xuzibuyu", "续子不语"),
                          ("guanchang", "官场现形记", "houguanchang", "后官场现形记"),
@@ -2365,7 +2368,7 @@ def parse_poems(paths):
 YEAR_LEAD = re.compile(r"^((?:宋|金)?(?:徽宗|钦宗|高宗|孝宗|光宗|宁宗)?(?:宣和|靖康|建炎|绍兴|隆兴|乾道|淳熙|绍熙|庆元|嘉泰|开禧|嘉定)?(?:[一二三四五六七八九十]+|元)年(?:[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]?)?)")      # 瓯北诗话·陆放翁年谱的纪年
 DRAMA = re.compile(r"(〔[^〕]*〕|【[^】]*】)")
 # 只有题解与注释、不设白话的书（原文本身是白话或半白话）
-NOTES_ONLY = {"yunyuyuan", "xuehongleishi", "leizhuyuan", "xujiuweigui", "yulihun", "hutushijie", "zhandiyinghualu", "xuhaishangfanhuameng", "haishangfanhuameng", "shiweigui", "nieyuanjing", "xinshitouji", "zhenzhubo", "huanhaishengchenlu", "damabian", "taixianmangao", "wenmingxiaoshi", "huodiyu", "zhongguoxianzaiji", "jinshinianguaixianzhuang", "huanhai", "xiaodehao1w", "xiaodehao2w", "guosetianxiang", "taowuxianping", "dongduji", "xiaodehao1", "xiaodehao2", "huanxiyuanjia", "dongyouji", "xiaozan", "qingpingshantang", "yinshuici", "yujiaoli", "pingshanlengyan", "haoqiuzhuan", "shenghuameng", "wudaishipinghua", "jiaohongji", "fengshenyanyi", "dongzhoulieguozhi", "qingshi", "gujintangai", "sanxiawuyi", "liushizhongqu", "jiandengxinhua", "jiandengyuhua", "xingshiyinyuan", "guwangyan", "huayuehen", "haishanghualiezhuan", "qiludeng", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi"}
+NOTES_ONLY = {"wushishitouji", "yunyuyuan", "xuehongleishi", "leizhuyuan", "xujiuweigui", "yulihun", "hutushijie", "zhandiyinghualu", "xuhaishangfanhuameng", "haishangfanhuameng", "shiweigui", "nieyuanjing", "xinshitouji", "zhenzhubo", "huanhaishengchenlu", "damabian", "taixianmangao", "wenmingxiaoshi", "huodiyu", "zhongguoxianzaiji", "jinshinianguaixianzhuang", "huanhai", "xiaodehao1w", "xiaodehao2w", "guosetianxiang", "taowuxianping", "dongduji", "xiaodehao1", "xiaodehao2", "huanxiyuanjia", "dongyouji", "xiaozan", "qingpingshantang", "yinshuici", "yujiaoli", "pingshanlengyan", "haoqiuzhuan", "shenghuameng", "wudaishipinghua", "jiaohongji", "fengshenyanyi", "dongzhoulieguozhi", "qingshi", "gujintangai", "sanxiawuyi", "liushizhongqu", "jiandengxinhua", "jiandengyuhua", "xingshiyinyuan", "guwangyan", "huayuehen", "haishanghualiezhuan", "qiludeng", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi"}
 STAGE_BOOKS = {"changshengdian", "xixiangji", "taohuashan", "qiangtoumashang", "qiannulihun", "guanhanqing", "zhaoshigu", "wutongyu", "hangongqiu", "jianfubei", "qingshanlei", "wangcandenglou", "likuifujing", "kanqiannu", "qiuhuxiqi", "chenzhoudimi", "mudanting", "liushizhongqu"}
 # 科白、脚色用圆括号标注的剧本（桃花扇，以及维基文库上一批元杂剧、六十种曲）：括号内同样显示为小字灰体
 PAREN_STAGE_BOOKS = {"taohuashan", "jianfubei", "likuifujing", "kanqiannu", "qiuhuxiqi", "wangcandenglou", "chenzhoudimi", "liushizhongqu"}
