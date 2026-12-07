@@ -36,7 +36,7 @@
   }
   // 注释上标对应的注释：文档里上标之后的第一个注释列表（各段注释列表紧跟在本段或连排块之后），按序号取条目
   function noteList(sup) {
-    var lists = document.querySelectorAll('ul.notes');
+    var lists = document.querySelectorAll('ul.notes, ol.notes');
     for (var i = 0; i < lists.length; i++)
       if (sup.compareDocumentPosition(lists[i]) & Node.DOCUMENT_POSITION_FOLLOWING) return lists[i];
     return null;
@@ -55,7 +55,11 @@
       var hit = null;
       for (var i = 0; i < lis.length; i++) if (lis[i].dataset.n === String(n)) { hit = lis[i]; break; }
       if (!hit && !ul.classList.contains('src')) hit = lis[n - 1];
-      if (hit) out.push([n, hit.textContent]);
+      if (!hit) return;
+      out.push([n, hit.textContent]);
+      // 原书注释里不带编号的续条（如同一注下分列的几个词语），随前一条一起显示
+      for (var c = hit.nextElementSibling; c && ul.classList.contains('src') && !c.dataset.n; c = c.nextElementSibling)
+        out.push(['', c.textContent]);
     });
     return out;
   }
@@ -67,8 +71,7 @@
       noteItems(el).forEach(function (it) {
         var d = document.createElement('div');
         var b = document.createElement('b');
-        b.textContent = it[0] + ' ';
-        d.appendChild(b);
+        if (it[0] !== '') { b.textContent = it[0] + ' '; d.appendChild(b); }
         d.appendChild(document.createTextNode(it[1]));
         tip.appendChild(d);
       });
