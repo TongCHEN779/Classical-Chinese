@@ -53,6 +53,7 @@ BOOKS = [
 import hashlib as _hl
 _CSS_V = _hl.md5((Path(__file__).resolve().parent / "assets" / "style.css").read_bytes()).hexdigest()[:8]      # 样式改了就换链接，避免浏览器沿用旧缓存
 CSS_LINK = '<link rel="stylesheet" href="{r}assets/style.css?v=' + _CSS_V + '">'
+_READER_V = _hl.md5((Path(__file__).resolve().parent / "assets" / "reader.js").read_bytes()).hexdigest()[:8]      # 脚本改了也换链接
 
 
 def esc(s):
@@ -370,7 +371,7 @@ def is_wiki_source(url):
 
 
 def page(title, body, r, extra_js=False):
-    js = f'<script src="{r}assets/reader.js" defer></script>' if extra_js else ""
+    js = f'<script src="{r}assets/reader.js?v={_READER_V}" defer></script>' if extra_js else ""
     return f"""<!doctype html>
 <html lang="zh-Hans">
 <head>
@@ -3146,7 +3147,7 @@ def build_home():
 <ul class="books" id="book-list">{cards}</ul>
 <nav class="pager" id="pager" aria-label="分页"></nav>
 <p class="search-empty" id="search-empty" hidden>没有找到匹配的书籍，请换个关键词。</p>
-<script src="assets/search.js" defer></script>
+<script src="assets/search.js?v={_hl.md5((ROOT / "assets" / "search.js").read_bytes()).hexdigest()[:8]}" defer></script>
 </main>"""
     (ROOT / "index.html").write_text(page("古典文库", body, ""), encoding="utf8")
 
