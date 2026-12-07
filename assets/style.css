@@ -197,3 +197,4 @@ h4.tcap{margin:18px 0 4px;font-size:15px;color:var(--muted)}
 .v.pn{text-align:left!important;text-indent:0!important;max-width:min(100%,650px);margin:-.2em auto .9em}
 .v.qt{color:var(--muted)}
 .v.nv.poem.qt{text-align:left!important;text-indent:0!important}
+.note-btn:has(+ ul.notes),.note-btn:has(+ ol.notes),ul.notes,ol.notes{display:none!important}
