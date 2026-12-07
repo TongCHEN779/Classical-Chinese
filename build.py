@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """把 src/ 下的标注文本生成静态网页。用法：python3 build.py"""
+import bisect
 import collections
 import hashlib
 import html
@@ -158,7 +159,7 @@ def _note_terms(note):
     return cands
 
 
-_ZGC_NOTE = re.compile(r"底本原注\d+（主文第(\d+)字后）：〈(.*)〉")
+_ZGC_NOTE = re.compile(r"底本[原夹]注\d+（主文第(\d+)字后）：〈(.*)〉")
 
 
 def _locate_zgc(texts, note):
@@ -191,7 +192,31 @@ def _locate_note(texts, note, p0, pos0):
                 k = texts[p].find(cand, start_pos if p == start_p else 0)
                 if k >= 0:
                     return p, k + len(cand)
+    # 词语中间夹了行内校记/批语（【…】，红楼梦里已遮成 \x00）时，跳过这些插入再找；记号落在词语末字之后
+    for cand in _note_terms(note):
+        for start_p, start_pos in ((p0, pos0), (0, 0)):
+            for p in range(start_p, len(texts)):
+                end = _find_skipping(texts[p], cand, start_pos if p == start_p else 0)
+                if end is not None:
+                    return p, end
     return None
+
+
+_INSERTED = re.compile(r"【[^】]*】|\x00+")
+
+
+def _find_skipping(text, cand, start):
+    """在去掉行内插入（【…】）后的文字里找 cand，返回其末字在原文中的下一位置；找不到返回 None。"""
+    if "【" not in text and "\x00" not in text:
+        return None
+    keep, last = [], 0
+    for m in _INSERTED.finditer(text):
+        keep.extend(range(last, m.start()))
+        last = m.end()
+    keep.extend(range(last, len(text)))
+    compact = "".join(text[i] for i in keep)
+    k = compact.find(cand, bisect.bisect_left(keep, start))
+    return None if k < 0 else keep[k + len(cand) - 1] + 1
 
 
 def anchor_notes(texts, notes, raw=None):
@@ -2655,6 +2680,7 @@ def build_poetry(bslug, spec):
                 au_html = f' <span class="au">{esc(c0["o"][2:])}</span>'
                 sec["intro"].extend("作者简介：" + n.split("：", 1)[1] for n in c0["notes"] if "：" in n)
             parts.append(f'<h3>{ed_plain(esc(sec["title"]))}{au_html}</h3>' if multi and sec["title"] != title and not (bslug == "gujintangai" and sec["title"] == "正文") else "")
+            head_idx = len(parts) - 1 if parts[-1] else None      # 节标题所在位置：只在标题里出现的词（篇题、作者）的注释，记号标在标题上
             entry_source = spec.get("section_sources", {}).get(slug, {}).get(sec["title"])
             if entry_source:
                 label = esc(entry_source.get("label", "维基文库"))
@@ -2675,6 +2701,13 @@ def build_poetry(bslug, spec):
             held_cn = []          # 花月痕：曲牌段的注释，并入随后的曲词段
             held_cn_open = False   # 正处在“科白/曲牌 → 曲词”的连排中
             chunks_ = sec["chunks"]
+            if head_idx is not None and not spec.get("source_markers"):      # 只在节标题里出现的词（篇题、作者）的注释，集中到节内第一段，记号标在标题上
+                text_ch = [c for c in chunks_ if "o" in c and "tbl" not in c and not c.get("diagram")]
+                for c in text_ch[1:]:
+                    mv = [n for n in c["notes"] if not any(t in c["o"] for t in _note_terms(n)) and any(t in sec["title"] for t in _note_terms(n))]
+                    if mv:
+                        c["notes"] = [n for n in c["notes"] if n not in mv]
+                        text_ch[0]["notes"] = text_ch[0]["notes"] + mv
             for ci, ch in enumerate(chunks_):
                 if "tbl" in ch:
                     parts.append(table_html(ch["tbl"]))
@@ -2700,6 +2733,16 @@ def build_poetry(bslug, spec):
                     anchors, chunk_notes = anchor_notes([re.sub(r"【[^】]*】", lambda m_: "\x00" * len(m_.group()), ch["o"]) if bslug == "hongloumeng" else ch["o"]], ch["notes"], [ch["o"]] if bslug == "hongloumeng" else None)      # 红楼梦：行内批语里的字不作注释词语的定位对象
                 at = [a[1] for a in anchors if a is not None]
                 tail = sum(1 for a in anchors if a is None)
+                hmarks = 0
+                if head_idx is not None and tail and not src_marks:      # 节内第一段：段里找不到、但词语出现在节标题里的注释，记号移到标题后
+                    un = list(chunk_notes[len(chunk_notes) - tail:])
+                    hn = [n for n in un if any(t in sec["title"] for t in _note_terms(n))]
+                    if hn:
+                        chunk_notes = hn + list(chunk_notes[:len(chunk_notes) - tail]) + [n for n in un if n not in hn]
+                        tail -= len(hn)
+                        hmarks = len(hn)
+                        ANCHOR_STATS["unplaced"] -= len(hn)
+                head_target, head_idx = head_idx, None
                 is_p = ch.get("verse") or bool(bslug in ("huayuehen", "chanzhenyishi") and hyh_verse(ch["o"], prev_poem)) or bool(bslug != "huayuehen" and spec.get("center_poems") and not (bslug == "hongloumeng" and not slug.isdigit()) and ch["t"] is None and is_poem(ch["o"], prev_o, prev_poem, chunks_[ci + 1]["o"] if ci + 1 < len(chunks_) and "o" in chunks_[ci + 1] else ""))
                 poem = (" poem cen" if bslug in ("taohuashan", "classic_list", "yinshuici", "taoyuanmingji", "shenghuameng", "leizhuyuan") else " poem") if is_p else ""
                 prev_o, prev_poem = ch["o"], is_p
@@ -2771,6 +2814,9 @@ def build_poetry(bslug, spec):
                 if lead_tune and not held_cn_open:          # 连排的科白/曲牌/曲词放进同一个块，与上下段分开
                     parts.insert(chunk_start, '<div class="tchain">')
                 num = 1 + (len(held_cn) if (lead_tune or follow_tune) and held_cn_open else 0)      # 连排各段视作一段，注号接着排
+                if hmarks:
+                    parts[head_target] = parts[head_target].replace("</h3>", NOTE_MARK * hmarks + "</h3>", 1)
+                    parts[head_target], num = number_marks(parts[head_target], num)
                 for k in range(chunk_start, len(parts)):
                     parts[k], num = number_marks(parts[k], num)
                 if lead_tune:
