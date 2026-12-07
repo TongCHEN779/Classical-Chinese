@@ -38,6 +38,7 @@
       opts = opts || {};
       if (opts.current) b.setAttribute('aria-current', 'page');
       if (opts.disabled) b.disabled = true;
+      if (opts.num) b.className = 'num';
       b.addEventListener('click', function () {
         page = target;
         render();
@@ -56,7 +57,7 @@
         gap.className = 'gap';
         pager.appendChild(gap);
       }
-      btn(String(p), p, {current: p === page});
+      btn(String(p), p, {current: p === page, num: true});
       last = p;
     }
     btn('下一页', page + 1, {disabled: page === pages});

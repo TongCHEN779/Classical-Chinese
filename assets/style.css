@@ -56,6 +56,9 @@ footer{color:var(--muted);font-size:13px;padding:32px 16px 48px;text-align:cente
 .pager button[aria-current="page"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
 .pager .gap{align-self:center;color:var(--muted)}
 .pager button:disabled{color:var(--muted);opacity:.4;cursor:default}
+#pager button{flex:none;min-width:0;width:auto;white-space:nowrap}
+#pager button.num{width:40px;padding:5px 0;text-align:center}
+@media (max-width:480px){#pager{gap:4px}#pager button{padding:5px 8px}#pager button.num{width:34px;padding:5px 0}}
 .part h2 small{font-size:14px;color:var(--muted);margin-left:10px;font-weight:normal}
 .vols{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .vols li{border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:center}
@@ -100,19 +103,21 @@ body:has(.reading-layout:not(.solo)) header.top,body:has(.reading-layout:not(.so
 .notes{margin:.3em 0 0;padding:8px 16px 8px 2.2em;background:var(--card);border-left:3px solid var(--accent);
   font-size:15px;line-height:1.8;color:var(--fg);border-radius:0 6px 6px 0}
 .notes[hidden]{display:none}
-.pager{display:flex;justify-content:space-between;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
-.pager .off{color:var(--muted)}
-.pager{gap:10px 16px}
-.pager>:first-child{text-align:left}.pager>:last-child{text-align:right}
-.pager{flex-wrap:nowrap;align-items:baseline}
-.pager>:first-child,.pager>:last-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pager>:nth-child(2){flex:none;text-align:center;white-space:nowrap}
+nav.pager:not(#pager){display:flex;justify-content:space-between;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+nav.pager:not(#pager) .off{color:var(--muted)}
+nav.pager:not(#pager){gap:10px 16px}
+nav.pager:not(#pager)>:first-child{text-align:left}nav.pager:not(#pager)>:last-child{text-align:right}
+nav.pager:not(#pager){flex-wrap:nowrap;align-items:baseline}
+nav.pager:not(#pager)>:first-child,nav.pager:not(#pager)>:last-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.pager:not(#pager)>:nth-child(2){flex:none;text-align:center;white-space:nowrap}
 
 /* 悬浮白话 */
 #tip{position:fixed;z-index:10;max-width:min(440px,calc(100vw - 16px));padding:10px 14px;border-radius:8px;
   background:var(--tip-bg);color:var(--tip-fg);font-size:16px;line-height:1.75;text-indent:0;
   box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
 #tip[hidden]{display:none}
+#tip.note-tip{font-size:15px}#tip.note-tip div+div{margin-top:.4em}#tip.note-tip b{color:var(--tip-fg);opacity:.7;font-weight:600}
+sup.n{cursor:help}sup.n.on,sup.n:focus-visible{outline:1px solid currentColor;border-radius:3px;outline-offset:1px}
 .v{margin:.9em 0 .2em;text-indent:0!important;font-size:1.08em;line-height:2;text-align:left!important}
 .hf-end-marker{margin:1.2em 0 .7em;font-size:.78em;opacity:.75;text-indent:0!important;text-align:left!important}
 .end-marker{margin:1.3em 0 .8em;padding:.15em .7em;border-inline-start:3px solid currentColor;font-size:.92em;font-weight:700;text-indent:0!important;text-align:left!important;opacity:.85}
