@@ -70,8 +70,6 @@
       tip.textContent = '';
       noteItems(el).forEach(function (it) {
         var d = document.createElement('div');
-        var b = document.createElement('b');
-        if (it[0] !== '') { b.textContent = it[0] + ' '; d.appendChild(b); }
         d.appendChild(document.createTextNode(it[1]));
         tip.appendChild(d);
       });
