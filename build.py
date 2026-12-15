@@ -2564,7 +2564,7 @@ def sub_pure(t):
 
 
 def infer_sub_depths(titles):
-    """按全书各节标题出现的先后推导每种样式的层级：新样式出现时，作为前一个样式的下一级；
+    """按各节标题出现的先后推导每种样式的层级：新样式出现时，作为前一个样式的下一级；
     出现过的样式再出现，回到它那一级。无编号标题恒为顶层（序、后记等）；
     紧跟在无编号标题后的单纯序号（一、二、三）才作它的下一级。"""
     depth, stack = {}, []
@@ -2584,12 +2584,13 @@ def infer_sub_depths(titles):
     return depth
 
 
-def sub_toc_html(items, numeric, depths=None):
+def sub_toc_html(items, numeric):
     """左侧目录里当前页的小目录。items=[(节序号, 显示html, 原标题)]。
-    层级由 infer_sub_depths 按全书标题顺序推出；每深一层缩进一级、字号再小一级；
+    层级由 infer_sub_depths 按本页各节标题的先后顺序推出（一个目录页常是独立的一部书，不跨页推）；每深一层缩进一级、字号再小一级；
     全是数字或没有层级的小目录仍按原来的平铺。"""
     flat = (f'<ul class="sub{" num" if numeric else ""}">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h, _t in items) + "</ul>")
-    if numeric or not depths:
+    depths = infer_sub_depths([t for _k, _h, t in items])
+    if numeric:
         return flat
     ds = [depths.get(sub_kind(t), 1) for _k, _h, t in items]
     rank = {d: i + 1 for i, d in enumerate(sorted(set(ds)))}      # 本页只用到的层级，压成连续的 1、2、3…
@@ -2698,13 +2699,6 @@ def build_poetry(bslug, spec):
         files = sorted((base / slug).glob("*.txt")) if (base / slug).exists() else []
         pages.append((slug, title, files))
     avail = [i for i, (_, _, f) in enumerate(pages) if f]
-    sub_depths = None
-    if spec.get("side_toc", True) and spec.get("sub_toc", True):      # 左侧小目录的层级：按全书各节标题的先后推导
-        seq = []
-        for _sl, _tt, fs in pages:
-            for f in fs:
-                seq.extend(ln[2:].strip() for ln in f.read_text(encoding="utf8").splitlines() if ln.startswith("# "))
-        sub_depths = infer_sub_depths(seq)
     cells, total = [], 0
     mulu_items, mulu_h1, mulu_n, mulu_ver, mulu_on = [], "", 0, 0, False      # 红楼梦：目录里回目下的俞校，在索引页用上标和注释列出（每组回目一个注释下拉框）
 
@@ -2949,7 +2943,7 @@ def build_poetry(bslug, spec):
                         subs = [(k, s_) for k, s_ in enumerate(secs, 1) if not (s_["title"] == title and (not s_["chunks"] or spec.get("skip_lead_toc"))) and not (bslug == "gujintangai" and s_["title"] == "正文") and not (spec.get("sub_single") and s_["title"] == title)]
                         numeric = sum(1 for _k, s_ in subs if s_["title"].isdigit()) * 2 > len(subs)
                         if len(subs) >= (1 if spec.get("sub_single") else 2):
-                            sub = sub_toc_html([(k, ed_plain(esc(labels[k - 1] if labels and k - 1 < len(labels) else s_["title"])), s_["title"]) for k, s_ in subs], numeric, sub_depths)
+                            sub = sub_toc_html([(k, ed_plain(esc(labels[k - 1] if labels and k - 1 < len(labels) else s_["title"])), s_["title"]) for k, s_ in subs], numeric)
                     data.append(["l", ("index" if single else sl) + ".html", title_h(tt)])
                 elif page_files:
                     data.append(["l", f"{sl}.html", title_h(tt)])
