@@ -199,9 +199,11 @@ h4.tcap{margin:18px 0 4px;font-size:15px;color:var(--muted)}
 .v.nv.poem.qt{text-align:left!important;text-indent:0!important}
 .note-btn:has(+ ul.notes),.note-btn:has(+ ol.notes),ul.notes,ol.notes{display:none!important}
 
-/* 左侧目录：按层级字号递减；当前最小一层高亮；一级标题可折叠 */
+/* 左侧目录：按层级缩进、字号逐级递减；当前最小一层高亮；一级标题可折叠 */
 .toc.side ul.sub{font-size:.9em}
-.toc.side ul.sub ul.num{font-size:.9em;margin:.1em 0 .3em 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:1px 2px}
+.toc.side ul.sub ul{font-size:.92em;margin:.1em 0 .3em .7em;padding:0 0 0 .7em;border-left:1px solid var(--line);list-style:none;line-height:1.55}
+.toc.side ul.sub ul li{padding:1px 0}
+.toc.side ul.sub ul.num{display:flex;flex-wrap:wrap;gap:1px 2px;border-left:0;padding:0;margin-left:.7em}
 .toc.side ul.sub ul.num li{padding:0}
 .toc.side ul.sub ul.num a{display:inline-block;min-width:2em;text-align:center;padding:0 4px;border-radius:4px}
 .toc.side.sub-on li.cur:not(.folded)>a{color:var(--fg)}

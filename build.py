@@ -2537,36 +2537,41 @@ def table_html(t):
 
 
 toc_written = set()
-SUB_NUM = re.compile(r"^(?:第?[0-9０-９一二三四五六七八九十百零〇两]+[章节回篇卷]?|[上中下]|[IVXLivxl]+)$")
+_N = "[0-9０-９一二三四五六七八九十百零〇两]"
+SUB_NUM = re.compile(rf"^(?:第?{_N}+[章节回篇卷]?|[上中下]|[IVXLivxl]+)$")              # 单纯的序号：一、二、第三章、十一
+SUB_RANK = [(1, re.compile(rf"^(?:第{_N}+|[卷部编篇]{_N}+)[部编卷篇集辑]?(?![章回话节幕场])(?:[部编卷篇集辑]|\s|$|[：:])")),
+            (2, re.compile(rf"^第?{_N}+[章回话]")), (3, re.compile(rf"^第?{_N}+[节幕场段]"))]
 
 
 def sub_toc_html(items, numeric):
     """左侧目录里当前页的小目录。items=[(节序号, 显示html, 原标题)]。
-    标题与序号并存时（如“弹子球的诞生”后接“一、二、三…”），序号归到前面最近的标题名下，作为下一级（字更小）；
-    全是数字的小目录仍按原来的一排数字。"""
-    if numeric or not any(SUB_NUM.match(t) for _k, _h, t in items) or all(SUB_NUM.match(t) for _k, _h, t in items):
+    按标题的层级嵌套：第一部/卷/编 > 第一章/回 > 第一节；单纯的序号（一、二、三…）归到前面最近的标题名下，排成一行；
+    每深一层缩进一级、字号再小一级。全是数字或看不出层级的小目录仍按原来的平铺。"""
+    kinds = []
+    for _k, _h, t in items:
+        if SUB_NUM.match(t) and not SUB_RANK[0][1].match(t) and not SUB_RANK[1][1].match(t) and not SUB_RANK[2][1].match(t):
+            kinds.append("n")
+        else:
+            kinds.append(next((r for r, rx in SUB_RANK if rx.match(t)), "u"))
+    ranks = sorted({x for x in kinds if isinstance(x, int)})
+    depth_of = {r: i + 1 for i, r in enumerate(ranks)}
+    top = len(ranks) or 1
+    if numeric or all(x == "n" for x in kinds) or (not ranks and "n" not in kinds):
         return (f'<ul class="sub{" num" if numeric else ""}">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h, _t in items) + "</ul>")
-    out, kids, opened = [], [], False
+    root, stack = [], []
+    for (k, h, _t), kd in zip(items, kinds):
+        d = depth_of[kd] if isinstance(kd, int) else top + 1 if kd == "n" else 1
+        node = {"k": k, "h": h, "n": kd == "n", "d": d, "c": []}
+        while stack and stack[-1]["d"] >= d:
+            stack.pop()
+        (stack[-1]["c"] if stack else root).append(node)
+        stack.append(node)
 
-    def flush():
-        nonlocal kids
-        if kids:
-            u = '<ul class="num">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h in kids) + "</ul>"
-            out.append(u if opened else f"<li>{u}</li>")
-            kids = []
-    for k, h, t in items:
-        if SUB_NUM.match(t):
-            kids.append((k, h))
-            continue
-        flush()
-        if opened:
-            out.append("</li>")
-        out.append(f'<li><a href="#e{k}">{h}</a>')
-        opened = True
-    flush()
-    if opened:
-        out.append("</li>")
-    return '<ul class="sub">' + "".join(out) + "</ul>"
+    def render(nodes, cls):
+        if nodes and all(x["n"] for x in nodes):
+            cls = "num"
+        return f'<ul class="{cls}">' + "".join(f'<li><a href="#e{x["k"]}">{x["h"]}</a>' + (render(x["c"], "lv") if x["c"] else "") + "</li>" for x in nodes) + "</ul>"
+    return render(root, "sub")
 
 
 TOC_JS = """(function(){var D=__DATA__;var t=document.querySelector('.toc.side');if(!t)return;var ul=t.querySelector('ul'),cur=t.getAttribute('data-cur'),tp=t.querySelector('template');
