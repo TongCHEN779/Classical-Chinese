@@ -2538,37 +2538,73 @@ def table_html(t):
 
 toc_written = set()
 _N = "[0-9０-９一二三四五六七八九十百零〇两]"
-SUB_NUM = re.compile(rf"^(?:第?{_N}+[章节回篇卷]?|[上中下]|[IVXLivxl]+)$")              # 单纯的序号：一、二、第三章、十一
-SUB_RANK = [(1, re.compile(rf"^(?:第{_N}+|[卷部编篇]{_N}+)[部编卷篇集辑]?(?![章回话讲课节幕场])(?:[部编卷篇集辑]|\s|$|[：:])")),
-            (2, re.compile(rf"^第?{_N}+[章回话讲课]")), (3, re.compile(rf"^第?{_N}+[节幕场段]"))]
+_UNIT = {"部分": "部"}
+_SUB_FIRST = re.compile(rf"^第{_N}+(部分|[部编卷篇集辑章回话讲课节幕场段])")
+_SUB_LEAD = re.compile(rf"^([卷部编篇]){_N}+")
+_SUB_NUMBERED = re.compile(rf"^({_N}+|[IVXLivxl]+)(?:[、．.]|\s|$)")
 
 
-def sub_toc_html(items, numeric):
-    """左侧目录里当前页的小目录。items=[(节序号, 显示html, 原标题)]。
-    按标题的层级嵌套：第一部/卷/编 > 第一章/回 > 第一节；单纯的序号（一、二、三…）归到前面最近的标题名下，排成一行；
-    每深一层缩进一级、字号再小一级。全是数字或看不出层级的小目录仍按原来的平铺。"""
-    kinds = []
-    for _k, _h, t in items:
-        if SUB_NUM.match(t) and not SUB_RANK[0][1].match(t) and not SUB_RANK[1][1].match(t) and not SUB_RANK[2][1].match(t):
-            kinds.append("n")
+def sub_kind(t):
+    """标题的“样式”：第#章、第#部、一（中文序号）、1（阿拉伯序号）……；没有编号的标题归为 u。"""
+    m = _SUB_FIRST.match(t)
+    if m:
+        return "第#" + _UNIT.get(m.group(1), m.group(1))
+    m = _SUB_LEAD.match(t)
+    if m:
+        return m.group(1) + "#"
+    m = _SUB_NUMBERED.match(t)
+    if m:
+        c = m.group(1)[0]
+        return "ar" if c in "0123456789０１２３４５６７８９" else "ro" if c in "IVXLivxl" else "cn"
+    return "u"
+
+
+def sub_pure(t):
+    return bool(re.fullmatch(rf"(?:{_N}+|[IVXLivxl]+)[、．.]?", t))
+
+
+def infer_sub_depths(titles):
+    """按全书各节标题出现的先后推导每种样式的层级：新样式出现时，作为前一个样式的下一级；
+    出现过的样式再出现，回到它那一级。无编号标题恒为顶层（序、后记等）；
+    紧跟在无编号标题后的单纯序号（一、二、三）才作它的下一级。"""
+    depth, stack = {}, []
+    for t in titles:
+        k = sub_kind(t)
+        if k == "u":
+            stack = ["u"]
+            depth.setdefault("u", 1)
+            continue
+        if k in stack:
+            del stack[stack.index(k) + 1:]
         else:
-            kinds.append(next((r for r, rx in SUB_RANK if rx.match(t)), "u"))
-    ranks = sorted({x for x in kinds if isinstance(x, int)})
-    depth_of = {r: i + 1 for i, r in enumerate(ranks)}
-    top = len(ranks) or 1
-    if numeric or all(x == "n" for x in kinds) or (not ranks and "n" not in kinds):
-        return (f'<ul class="sub{" num" if numeric else ""}">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h, _t in items) + "</ul>")
+            if stack and stack[-1] == "u" and not sub_pure(t):
+                stack = []
+            stack.append(k)
+        depth.setdefault(k, len(stack))
+    return depth
+
+
+def sub_toc_html(items, numeric, depths=None):
+    """左侧目录里当前页的小目录。items=[(节序号, 显示html, 原标题)]。
+    层级由 infer_sub_depths 按全书标题顺序推出；每深一层缩进一级、字号再小一级；
+    全是数字或没有层级的小目录仍按原来的平铺。"""
+    flat = (f'<ul class="sub{" num" if numeric else ""}">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h, _t in items) + "</ul>")
+    if numeric or not depths:
+        return flat
+    ds = [depths.get(sub_kind(t), 1) for _k, _h, t in items]
+    rank = {d: i + 1 for i, d in enumerate(sorted(set(ds)))}      # 本页只用到的层级，压成连续的 1、2、3…
+    if len(rank) < 2:
+        return flat
     root, stack = [], []
-    for (k, h, _t), kd in zip(items, kinds):
-        d = depth_of[kd] if isinstance(kd, int) else top + 1 if kd == "n" else 1
-        node = {"k": k, "h": h, "n": kd == "n", "d": d, "c": []}
-        while stack and stack[-1]["d"] >= d:
+    for (k, h, t), d in zip(items, ds):
+        node = {"k": k, "h": h, "n": sub_pure(t), "d": rank[d], "c": []}
+        while stack and stack[-1]["d"] >= node["d"]:
             stack.pop()
         (stack[-1]["c"] if stack else root).append(node)
         stack.append(node)
 
     def render(nodes, cls):
-        if nodes and all(x["n"] for x in nodes):
+        if nodes and all(x["n"] and not x["c"] for x in nodes):
             cls = "num"
         return f'<ul class="{cls}">' + "".join(f'<li><a href="#e{x["k"]}">{x["h"]}</a>' + (render(x["c"], "lv") if x["c"] else "") + "</li>" for x in nodes) + "</ul>"
     return render(root, "sub")
@@ -2662,6 +2698,13 @@ def build_poetry(bslug, spec):
         files = sorted((base / slug).glob("*.txt")) if (base / slug).exists() else []
         pages.append((slug, title, files))
     avail = [i for i, (_, _, f) in enumerate(pages) if f]
+    sub_depths = None
+    if spec.get("side_toc", True) and spec.get("sub_toc", True):      # 左侧小目录的层级：按全书各节标题的先后推导
+        seq = []
+        for _sl, _tt, fs in pages:
+            for f in fs:
+                seq.extend(ln[2:].strip() for ln in f.read_text(encoding="utf8").splitlines() if ln.startswith("# "))
+        sub_depths = infer_sub_depths(seq)
     cells, total = [], 0
     mulu_items, mulu_h1, mulu_n, mulu_ver, mulu_on = [], "", 0, 0, False      # 红楼梦：目录里回目下的俞校，在索引页用上标和注释列出（每组回目一个注释下拉框）
 
@@ -2906,7 +2949,7 @@ def build_poetry(bslug, spec):
                         subs = [(k, s_) for k, s_ in enumerate(secs, 1) if not (s_["title"] == title and (not s_["chunks"] or spec.get("skip_lead_toc"))) and not (bslug == "gujintangai" and s_["title"] == "正文") and not (spec.get("sub_single") and s_["title"] == title)]
                         numeric = sum(1 for _k, s_ in subs if s_["title"].isdigit()) * 2 > len(subs)
                         if len(subs) >= (1 if spec.get("sub_single") else 2):
-                            sub = sub_toc_html([(k, ed_plain(esc(labels[k - 1] if labels and k - 1 < len(labels) else s_["title"])), s_["title"]) for k, s_ in subs], numeric)
+                            sub = sub_toc_html([(k, ed_plain(esc(labels[k - 1] if labels and k - 1 < len(labels) else s_["title"])), s_["title"]) for k, s_ in subs], numeric, sub_depths)
                     data.append(["l", ("index" if single else sl) + ".html", title_h(tt)])
                 elif page_files:
                     data.append(["l", f"{sl}.html", title_h(tt)])
