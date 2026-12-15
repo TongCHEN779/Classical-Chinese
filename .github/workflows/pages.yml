@@ -18,20 +18,16 @@ jobs:
       url: ${{ steps.d1.outputs.page_url || steps.d2.outputs.page_url || steps.d3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/src
-            !/sources
-            !/tools
-            !/tests
+          python-version: "3.13"
+      # books/ 与根目录 index.html 不进仓库，每次发布时由 build.py 从 src/、sources/ 现场生成（本机约 40 秒，只用标准库）
+      - name: Build site
+        run: python3 build.py
       - name: Stage site
         run: |
           mkdir _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
-            --exclude='build.py' --exclude='shiji_pages.json' --exclude='table_of_content.md' \
-            --exclude='README.md' --exclude='LICENSE' --exclude='_config.yml' ./ _site/
+          cp -R books assets index.html _site/
           touch _site/.nojekyll
           du -sh _site; find _site -type f | wc -l
       - uses: actions/upload-pages-artifact@v3

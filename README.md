@@ -11,8 +11,8 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `index.html`、`assets/` | 首页（搜索、字母索引）与样式、脚本 |
-| `books/<书>/` | 生成的各书目录页与阅读页（网址形如 `…/books/shiji/`） |
+| `assets/` | 样式与脚本（首页 `index.html` 由 `build.py` 生成，不进仓库） |
+| `books/<书>/` | 生成的各书目录页与阅读页（网址形如 `…/books/shiji/`），不进仓库，本地运行 `build.py` 生成 |
 | `src/<书>/<页>/*.txt` | 标注文本，见下文格式 |
 | `sources/<书>/` | 来源缓存（页面 JSON、版本号、SHA-256）、进度与整理说明；每本书的版本和已知问题见其中的 `README.md` |
 | `tools/` | 抓取、整理脚本（`fetch_*`、`prepare_*`）与各书检查脚本（`check_*`） |
@@ -98,4 +98,4 @@ python3 tools/check_all.py       # 站点体检 + 各书检查脚本 + 单元测
 
 ## 发布
 
-GitHub Pages 通过 `.github/workflows/pages.yml` 部署，只上传生成好的页面，不含 `src/`、`sources/`、`tools/`、`tests/`。
+GitHub Pages 通过 `.github/workflows/pages.yml` 部署：每次推送到 main，由 Actions 运行 `build.py` 生成 `books/` 与 `index.html`，只上传生成好的页面，不含 `src/`、`sources/`、`tools/`、`tests/`。Pages 的发布来源要设为“GitHub Actions”。
