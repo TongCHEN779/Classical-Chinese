@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: "3.13"
       # books/、根目录 index.html 和一部分书的 src/ 不进仓库：build.py 开头会先运行 regen_src.py 生成 .cache/src/，再生成网页（本机共约 2 分钟，只用标准库）
-      - name: Install bs4 (used by the generator scripts)
-        run: pip install beautifulsoup4
+      - name: Install packages used by the generator scripts
+        run: pip install beautifulsoup4 opencc-python-reimplemented
       - name: Build site
         run: python3 build.py
       - name: Stage site
