@@ -2537,6 +2537,38 @@ def table_html(t):
 
 
 toc_written = set()
+SUB_NUM = re.compile(r"^(?:第?[0-9０-９一二三四五六七八九十百零〇两]+[章节回篇卷]?|[上中下]|[IVXLivxl]+)$")
+
+
+def sub_toc_html(items, numeric):
+    """左侧目录里当前页的小目录。items=[(节序号, 显示html, 原标题)]。
+    标题与序号并存时（如“弹子球的诞生”后接“一、二、三…”），序号归到前面最近的标题名下，作为下一级（字更小）；
+    全是数字的小目录仍按原来的一排数字。"""
+    if numeric or not any(SUB_NUM.match(t) for _k, _h, t in items) or all(SUB_NUM.match(t) for _k, _h, t in items):
+        return (f'<ul class="sub{" num" if numeric else ""}">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h, _t in items) + "</ul>")
+    out, kids, opened = [], [], False
+
+    def flush():
+        nonlocal kids
+        if kids:
+            u = '<ul class="num">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h in kids) + "</ul>"
+            out.append(u if opened else f"<li>{u}</li>")
+            kids = []
+    for k, h, t in items:
+        if SUB_NUM.match(t):
+            kids.append((k, h))
+            continue
+        flush()
+        if opened:
+            out.append("</li>")
+        out.append(f'<li><a href="#e{k}">{h}</a>')
+        opened = True
+    flush()
+    if opened:
+        out.append("</li>")
+    return '<ul class="sub">' + "".join(out) + "</ul>"
+
+
 TOC_JS = """(function(){var D=__DATA__;var t=document.querySelector('.toc.side');if(!t)return;var ul=t.querySelector('ul'),cur=t.getAttribute('data-cur'),tp=t.querySelector('template');
 D.forEach(function(d){var li=document.createElement('li');
 if(d[0]==='g'){li.className='grp';li.textContent=d[1];}
@@ -2869,9 +2901,7 @@ def build_poetry(bslug, spec):
                         subs = [(k, s_) for k, s_ in enumerate(secs, 1) if not (s_["title"] == title and (not s_["chunks"] or spec.get("skip_lead_toc"))) and not (bslug == "gujintangai" and s_["title"] == "正文") and not (spec.get("sub_single") and s_["title"] == title)]
                         numeric = sum(1 for _k, s_ in subs if s_["title"].isdigit()) * 2 > len(subs)
                         if len(subs) >= (1 if spec.get("sub_single") else 2):
-                            sub = (f'<ul class="sub{" num" if numeric else ""}">' + "".join(
-                                f'<li><a href="#e{k}">{ed_plain(esc(labels[k - 1] if labels and k - 1 < len(labels) else s_["title"]))}</a></li>'
-                                for k, s_ in subs) + "</ul>")
+                            sub = sub_toc_html([(k, ed_plain(esc(labels[k - 1] if labels and k - 1 < len(labels) else s_["title"])), s_["title"]) for k, s_ in subs], numeric)
                     data.append(["l", ("index" if single else sl) + ".html", title_h(tt)])
                 elif page_files:
                     data.append(["l", f"{sl}.html", title_h(tt)])
