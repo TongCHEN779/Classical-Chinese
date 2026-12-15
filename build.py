@@ -2539,8 +2539,8 @@ def table_html(t):
 toc_written = set()
 _N = "[0-9０-９一二三四五六七八九十百零〇两]"
 SUB_NUM = re.compile(rf"^(?:第?{_N}+[章节回篇卷]?|[上中下]|[IVXLivxl]+)$")              # 单纯的序号：一、二、第三章、十一
-SUB_RANK = [(1, re.compile(rf"^(?:第{_N}+|[卷部编篇]{_N}+)[部编卷篇集辑]?(?![章回话节幕场])(?:[部编卷篇集辑]|\s|$|[：:])")),
-            (2, re.compile(rf"^第?{_N}+[章回话]")), (3, re.compile(rf"^第?{_N}+[节幕场段]"))]
+SUB_RANK = [(1, re.compile(rf"^(?:第{_N}+|[卷部编篇]{_N}+)[部编卷篇集辑]?(?![章回话讲课节幕场])(?:[部编卷篇集辑]|\s|$|[：:])")),
+            (2, re.compile(rf"^第?{_N}+[章回话讲课]")), (3, re.compile(rf"^第?{_N}+[节幕场段]"))]
 
 
 def sub_toc_html(items, numeric):
