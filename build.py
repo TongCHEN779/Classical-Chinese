@@ -1,20 +1,41 @@
 #!/usr/bin/env python3
-"""把 src/ 下的标注文本生成静态网页。用法：python3 build.py"""
+"""把各书的标注文本（sources/<书>/srctxt/ 或由 sources/ 生成的 .cache/src/）生成静态网页。用法：python3 build.py [--fast]
+--fast：跳过生成 .cache/src/（已生成过且 sources/ 没变时用，调 build.py 时省时间）。"""
 import bisect
 import collections
 import hashlib
 import html
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).parent
-SRC = ROOT / "src"
+GEN = ROOT / ".cache" / "src"      # tools/regen_src.py 由 sources/ 生成的逐页文本（脚本生成的那部分书）；不进 git
+
+
+def _src(slug):
+    """一本书的逐页文本目录：手工整理的书直接读 sources/<书>/srctxt/，其余读生成的 .cache/src/<书>/。"""
+    d = ROOT / "sources" / slug / "srctxt"
+    return d if d.exists() else GEN / slug
+
+
+if __name__ == "__main__" and "--fast" not in sys.argv:     # 先生成 .cache/src/：下面一些书的目录页在加载模块时就要读它
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "tools" / "regen_src.py")], check=True)
 BOOKS_OUT = ROOT / "books"  # 生成的各书页面统一放在 books/<slug>/ 下
 
 NUM = "零一二三四五六七八九十"
 
+
+
+def _catalog_json(path):
+    """读 sources/<书>/chapters.json；正文已与手工整理的逐页文本重复而去掉的书，只留 sections.json（节标题表），读它。"""
+    path = Path(path)
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf8"))
+    return json.loads(path.with_name("sections.json").read_text(encoding="utf8"))
 
 def cn(n):
     if n >= 100:
@@ -466,7 +487,7 @@ def build_juan(book, part, vol, src_path, avail):
 def build_book(book):
     done = {}
     for part in book["parts"]:
-        d = SRC / book["slug"] / part[0]
+        d = _src(book["slug"]) / part[0]
         files = sorted(d.glob("juan*.txt")) if d.exists() else []
         avail = {int(f.stem[4:]) for f in files}
         for f in files:
@@ -645,11 +666,11 @@ def _yuewei_spec():
 
 def _mudanting_spec():
     pages = []
-    for d in sorted((ROOT / "src/mudanting").glob("[0-9][0-9]")):
+    for d in sorted((_src("mudanting")).glob("[0-9][0-9]")):
         head = (d / "01.txt").read_text(encoding="utf8").splitlines()[0][2:].strip()
         no, _, name = head.partition(" ")
         pages.append((d.name, f"{no}·{name}"))
-    if (ROOT / "src/mudanting/fu/01.txt").exists():
+    if (_src("mudanting") / "fu" / "01.txt").exists():
         pages.append(("fu", "附·杜丽娘慕色还魂话本"))
     return {"title": "牡丹亭", "author": "［明］汤显祖", "unit": "出", "no_tip": True, "side_toc": True,
             "intro": "",
@@ -657,7 +678,7 @@ def _mudanting_spec():
 
 
 def _jinpingmei_spec():
-    catalog = json.loads((ROOT / "sources/jinpingmei/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/jinpingmei/chapters.json"))
     pages = []
     for entry in catalog:
         slug = entry["slug"]
@@ -676,7 +697,7 @@ def _jinpingmei_spec():
 
 
 def _plain_novel_spec(slug, title, author, unit, count):
-    catalog = json.loads((ROOT / "sources" / slug / "chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources" / slug / "chapters.json"))
     pages = []
     for entry in catalog:
         key = entry["slug"]
@@ -694,7 +715,7 @@ def _plain_novel_spec(slug, title, author, unit, count):
 
 
 def _rulinwaishi_spec():
-    catalog = json.loads((ROOT / "sources/rulinwaishi/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/rulinwaishi/chapters.json"))
     pages = []
     for entry in catalog:
         slug = entry["slug"]
@@ -713,7 +734,7 @@ def _rulinwaishi_spec():
 
 
 def _sanyan_spec(slug, title):
-    entries = json.loads((ROOT / "sources" / slug / "chapters.json").read_text(encoding="utf8"))
+    entries = _catalog_json((ROOT / "sources" / slug / "chapters.json"))
     pages = [(p["slug"], p["title"]) for p in entries]
     return {"title": title, "author": "［明］冯梦龙辑", "unit": "卷",
             "prose": True, "no_tip": True, "side_toc": True, "no_count": True,
@@ -746,12 +767,12 @@ def _laocanyouji_spec():
 
 def _hongloumeng_spec():
     pages = []
-    front = [(slug, (ROOT / "src/hongloumeng" / slug / "01.txt").read_text(encoding="utf8").splitlines()[0][2:].strip())
-             for slug in ("xuyan", "bianyan", "fanli", "shuoming", "qixu") if (ROOT / "src/hongloumeng" / slug / "01.txt").exists()]
+    front = [(slug, (_src("hongloumeng") / slug / "01.txt").read_text(encoding="utf8").splitlines()[0][2:].strip())
+             for slug in ("xuyan", "bianyan", "fanli", "shuoming", "qixu") if (_src("hongloumeng") / slug / "01.txt").exists()]
     if front:      # 俞平伯评点本的书前各篇
         pages.append((None, "序与凡例"))
         pages.extend(front)
-    for d in sorted((ROOT / "src/hongloumeng").glob("[0-9][0-9][0-9]")):
+    for d in sorted((_src("hongloumeng")).glob("[0-9][0-9][0-9]")):
         n = int(d.name)
         if (n - 1) % 10 == 0:
             pages.append((None, f"第{cn(n)}回至第{cn(n + 9)}回"))
@@ -766,7 +787,7 @@ def _hongloumeng_spec():
 def _shitouji_spec():
     """维基文库《脂硯齋重評石頭記》汇本：正文与脂批（小字灰色）、页面脚注（①②…）照录，不作白话。"""
     pages = [(None, "序与凡例"), ("qixu", "戚蓼生序"), ("fanli", "凡例")]
-    for d in sorted((ROOT / "src/shitouji").glob("[0-9][0-9][0-9]")):
+    for d in sorted((_src("shitouji")).glob("[0-9][0-9][0-9]")):
         n = int(d.name)
         if (n - 1) % 10 == 0:
             pages.append((None, f"第{cn(n)}回至第{cn(n + 9)}回"))
@@ -1152,7 +1173,7 @@ def _dadailiji_spec():
 
 def _luoyangjialanji_spec():
     base = ROOT / "sources/luoyangjialanji"
-    catalog = json.loads((base / "chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((base / "chapters.json"))
     return {
         "title": "洛阳伽蓝记", "author": "［北魏］杨衒之", "prose": True,
         "strict_pairs": True, "home_intro_own": True, "side_toc": True,
@@ -1164,7 +1185,7 @@ def _luoyangjialanji_spec():
 
 
 def _fangyan_spec():
-    catalog = json.loads((ROOT / "sources/fangyan/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/fangyan/chapters.json"))
     return {
         "title": "方言", "author": "［西汉］扬雄", "prose": True,
         "strict_pairs": True, "home_intro_own": True, "side_toc": True,
@@ -1186,7 +1207,7 @@ def _wenxuan_spec():
                 seen.append(label)
         return f'{ch["title"]}·{"、".join(seen[:2])}' + ("等" if len(seen) > 2 else "")
 
-    catalog = json.loads((ROOT / "sources/wenxuan/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/wenxuan/chapters.json"))
     authors_path = ROOT / "sources/wenxuan/authors.json"
     authors = json.loads(authors_path.read_text(encoding="utf8")) if authors_path.exists() else {}
     names = {"古诗一十九首": "古诗十九首"}
@@ -1218,7 +1239,7 @@ def _wenxuan_spec():
 
 
 def _dongpozhilin_spec():
-    catalog = json.loads((ROOT / "sources/dongpozhilin/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/dongpozhilin/chapters.json"))
 
     def page_title(ch):
         if ch["slug"] == "xu":
@@ -1241,7 +1262,7 @@ def _dongpozhilin_spec():
 
 
 def _changliwenchao_spec():
-    catalog = json.loads((ROOT / "sources/changliwenchao/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/changliwenchao/chapters.json"))
     return {
         "title": "昌黎文钞", "author": "［唐］韩愈著，［明］茅坤编", "prose": True,
         "strict_pairs": True, "side_toc": True,
@@ -1268,7 +1289,7 @@ def _grouped_pages(slug, catalog):
 
 def _texts_spec(slug, title, author, wiki_intro=False, lost=(), groups=False):
     """tools/fetch_texts.py 抓取的各书：页表读自 sources/<slug>/chapters.json，节名作页内小目录。"""
-    catalog = json.loads((ROOT / f"sources/{slug}/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / f"sources/{slug}/chapters.json"))
     return {
         "title": title, "author": author, "prose": True, "home_intro_own": True,
         "strict_pairs": True, "side_toc": True, "skip_lead_toc": groups,
@@ -1285,7 +1306,7 @@ def _texts_spec(slug, title, author, wiki_intro=False, lost=(), groups=False):
 def _orig_spec(slug, title, author):
     """tools/prepare_orig.py 生成的只录原文的大书：页表与分组读自 sources/<slug>/pages.json，节名作页内小目录。"""
     pages_ = json.loads((ROOT / f"sources/{slug}/pages.json").read_text(encoding="utf8"))
-    catalog = json.loads((ROOT / f"sources/{slug}/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / f"sources/{slug}/chapters.json"))
     pages, last = [], None
     for sl, tt, grp in pages_:
         if grp and grp != last:
@@ -1344,7 +1365,7 @@ def _liushizhongqu_spec():
 
 
 def _lunheng_spec():
-    catalog = json.loads((ROOT / "sources/lunheng/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/lunheng/chapters.json"))
 
     def page_title(ch):
         names = [re.sub(r"篇第.+$", "", sec["title"]) for sec in ch["sections"]]
@@ -1361,7 +1382,7 @@ def _lunheng_spec():
 
 
 def _yutai_spec():
-    catalog = json.loads((ROOT / "sources/yutai/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/yutai/chapters.json"))
 
     def page_title(ch):
         if ch["slug"] == "xu":
@@ -1397,7 +1418,7 @@ def _yutai_spec():
 
 def _yuefu_spec():
     base = ROOT / "sources/yuefu"
-    catalog = json.loads((base / "chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((base / "chapters.json"))
     progress_path = base / "progress.json"
     done = set(json.loads(progress_path.read_text(encoding="utf8"))["complete"]) if progress_path.exists() else set()
     sub_labels, pages, last_cat = {}, [], None
@@ -1431,7 +1452,7 @@ def _yuefu_spec():
 
 
 def _renjiancihua_spec():
-    data = json.loads((ROOT / "sources/renjiancihua/chapters.json").read_text(encoding="utf8"))
+    data = _catalog_json((ROOT / "sources/renjiancihua/chapters.json"))
     pages = [(p["slug"], p["title"]) for p in data["pages"]]
     footer = "原文与注释均取自维基文库《人间词话》汇本：注释即原页面所附的①②…条目（引词、人名等），整理者未作增补。"
     return {
@@ -1447,7 +1468,7 @@ def _renjiancihua_spec():
 
 def _lvshichunqiu_spec():
     base = ROOT / "sources/lvshichunqiu"
-    catalog = json.loads((base / "chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((base / "chapters.json"))
     pages = [(p["slug"], p["title"]) for p in catalog]
     return {
         "title": "吕氏春秋", "author": "［战国］吕不韦门客编撰", "prose": True,
@@ -1460,7 +1481,7 @@ def _lvshichunqiu_spec():
 
 
 def _yili_spec():
-    catalog = json.loads((ROOT / "sources/yili/chapters.json").read_text(encoding="utf8"))
+    catalog = _catalog_json((ROOT / "sources/yili/chapters.json"))
     progress_path = ROOT / "sources/yili/progress.json"
     progress = json.loads(progress_path.read_text(encoding="utf8")) if progress_path.exists() else []
     complete = len(progress) == len(catalog) and all(p["annotated"] == p["paragraphs"] for p in progress)
@@ -1524,7 +1545,7 @@ def _mozi_spec():
         if p["missing"]:
             missing.add(slug)
             continue
-        files = sorted((SRC / "mozi" / slug).glob("*.txt"))
+        files = sorted((_src("mozi") / slug).glob("*.txt"))
         originals = [line for f in files for line in f.read_text(encoding="utf8").splitlines()
                      if line.startswith("原：")]
         available += bool(originals)
@@ -1555,7 +1576,7 @@ def _hanfeizi_spec():
             pages.append((None, "卷" + cn(volume)))
         slug = chapter["slug"]
         pages.append((slug, chapter["title"]))
-        files = sorted((SRC / "hanfeizi" / slug).glob("*.txt"))
+        files = sorted((_src("hanfeizi") / slug).glob("*.txt"))
         chunks = [line for f in files for line in f.read_text(encoding="utf8").splitlines()
                   if line.startswith("原：")]
         count = sum(bool(line.partition("||")[2].strip()) for line in chunks)
@@ -1575,6 +1596,9 @@ def _hanfeizi_spec():
             "original_footer": "未据影印本逐字校勘。",
             "index_footer": f"全书二十卷、五十五篇，均可阅读原文；已完成白话 {translated}/55 篇。"}
 
+
+# 目录里每一页本身就是一篇独立作品（选集）：页条目是作品名，不加圆圈；其下的小目录才分一级（实心圆）、二级（空心圆）
+BOOK_PAGES = {"classic_list"}
 
 POETRY = {
     "hanfeizi": _hanfeizi_spec(),
@@ -2285,7 +2309,7 @@ def intro_html(slug):
         fmt = lambda h: re.sub(r"( 案：.*)$", r'<span class="ed">\1</span>', base(h))
     out = "".join(f'<p class="intro">{fmt(esc(x))}</p>' for x in text.split("\n") if x.strip())
     # 全书题解（src/<slug>/tijie）不另立页面，接在简介之后，每段以“主题。”领起
-    path = ROOT / "src" / slug / "tijie" / "01.txt"
+    path = _src(slug) / "tijie" / "01.txt"
     if path.exists():
         for para in parse_poems([path])[0]["intro"][:2]:       # 只留前两段，去掉“主题。”标题，并入简介
             head, sep, rest = para.partition("。")
@@ -2563,16 +2587,25 @@ def sub_pure(t):
     return bool(re.fullmatch(rf"(?:{_N}+|[IVXLivxl]+)[、．.]?", t))
 
 
+_PART_KINDS = {"第#部", "第#编", "第#卷", "第#篇", "卷#", "部#", "编#", "篇#"}
+_TAIL_TITLE = re.compile(r"^(?:结语|结论|后记|跋|附录|尾声|致谢|余论|代跋|译后记|注释|参考文献|索引)")
+
+
 def infer_sub_depths(titles):
-    """按各节标题出现的先后推导每种样式的层级：新样式出现时，作为前一个样式的下一级；
-    出现过的样式再出现，回到它那一级。无编号标题恒为顶层（序、后记等）；
+    """按各节标题出现的先后推导每个标题的层级（返回与 titles 等长的列表）：新样式出现时，作为前一个样式的下一级；
+    出现过的样式再出现，回到它那一级。无编号标题通常是顶层（序、后记等）；
+    但出现在“第N部分”之类分部标题之后的无编号标题，是该部的下一级，直到下一个分部或结语、附录等篇末部分；
     紧跟在无编号标题后的单纯序号（一、二、三）才作它的下一级。"""
-    depth, stack = {}, []
+    depth, stack, part, out = {}, [], None, []
     for t in titles:
         k = sub_kind(t)
         if k == "u":
-            stack = ["u"]
+            if part and not _TAIL_TITLE.match(t):
+                out.append(depth[part] + 1)
+                continue
+            stack, part = ["u"], None
             depth.setdefault("u", 1)
+            out.append(1)
             continue
         if k in stack:
             del stack[stack.index(k) + 1:]
@@ -2581,7 +2614,10 @@ def infer_sub_depths(titles):
                 stack = []
             stack.append(k)
         depth.setdefault(k, len(stack))
-    return depth
+        out.append(depth[k])
+        if k in _PART_KINDS:
+            part = k
+    return out
 
 
 def sub_toc_html(items, numeric):
@@ -2589,10 +2625,9 @@ def sub_toc_html(items, numeric):
     层级由 infer_sub_depths 按本页各节标题的先后顺序推出（一个目录页常是独立的一部书，不跨页推）；每深一层缩进一级、字号再小一级；
     全是数字或没有层级的小目录仍按原来的平铺。"""
     flat = (f'<ul class="sub{" num" if numeric else ""}">' + "".join(f'<li><a href="#e{k}">{h}</a></li>' for k, h, _t in items) + "</ul>")
-    depths = infer_sub_depths([t for _k, _h, t in items])
     if numeric:
         return flat
-    ds = [depths.get(sub_kind(t), 1) for _k, _h, t in items]
+    ds = infer_sub_depths([t for _k, _h, t in items])
     rank = {d: i + 1 for i, d in enumerate(sorted(set(ds)))}      # 本页只用到的层级，压成连续的 1、2、3…
     if len(rank) < 2:
         return flat
@@ -2689,7 +2724,7 @@ def overlay_gloss(bslug, slug, secs):
 
 def build_poetry(bslug, spec):
     r = "../../"
-    base = SRC / bslug
+    base = _src(bslug)
     btitle = spec["title"]
     pages = []
     for slug, title in spec["pages"]:
@@ -2955,7 +2990,7 @@ def build_poetry(bslug, spec):
                 toc_written.add(bslug)
                 (BOOKS_OUT / bslug).mkdir(parents=True, exist_ok=True)
                 (BOOKS_OUT / bslug / "toc.js").write_text(TOC_JS.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":"))), encoding="utf8")
-            toc = (f'<details class="toc side" open data-cur="{"index" if single else slug}.html"><summary>总目录</summary><ul></ul>'
+            toc = (f'<details class="toc side{" bk" if bslug in BOOK_PAGES else ""}" open data-cur="{"index" if single else slug}.html"><summary>总目录</summary><ul></ul>'
                    f'<template>{sub}</template><noscript><p><a href="index.html">全书目录</a></p></noscript></details>'
                    f'<script src="toc.js?v={toc_ver}"></script>')
             if single and not sub:      # 全书只有一页、页内又无小目录：左侧不放只有一条的总目录

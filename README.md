@@ -1,6 +1,6 @@
 # 古典文库
 
-古典文献与白话小说的在线阅读站。静态网页，由 `build.py` 从 `src/` 生成到 `books/`；其中一部分书的 `src/` 又由 `tools/regen_src.py` 从 `sources/` 重新生成（清单见 `tools/regen_books.txt`），这些书要改原文、白话、注释就改 `sources/<书>/` 下的 json。
+古典文献与白话小说的在线阅读站。静态网页，由 `build.py` 直接从 `sources/` 生成到 `books/`，仓库里没有 `src/`。手工整理的书，逐页文本就存在 `sources/<书>/srctxt/<页>/01.txt`（改它们改这里）；其余书由 `tools/regen_src.py` 按 `tools/regen_books.txt` 的清单从 json（`chapters.json`、`annotations/`）加补丁 `srcpatch.diff` 生成到 `.cache/src/`（改它们改 json）。`python3 build.py` 开头会自动先生成；调 `build.py` 时可加 `--fast` 跳过。`tools/` 里按 `src/` 路径读写的检查、生成脚本，先跑 `python3 tools/regen_src.py --src` 生成本地 `src/`。
 
 - **文言典籍**：原文在前，鼠标悬停（触屏点按）逐句显示自撰白话，每条或每段有折叠的题解和词条注释。
 - **白话小说、半白话戏曲**：直接读原文，只附题解与基础注释，不设白话；其中部分书目前只有原文。
@@ -13,7 +13,8 @@
 | --- | --- |
 | `assets/` | 样式与脚本（首页 `index.html` 由 `build.py` 生成，不进仓库） |
 | `books/<书>/` | 生成的各书目录页与阅读页（网址形如 `…/books/shiji/`），不进仓库，本地运行 `build.py` 生成 |
-| `src/<书>/<页>/*.txt` | 标注文本，见下文格式 |
+| `sources/<书>/srctxt/<页>/*.txt` | 手工整理书的标注文本，是这些书的源数据，格式见下文 |
+| `.cache/src/`、`src/` | 生成的中间产物，不进 git |
 | `sources/<书>/` | 来源缓存（页面 JSON、版本号、SHA-256）、进度与整理说明；每本书的版本和已知问题见其中的 `README.md` |
 | `tools/` | 抓取、整理脚本（`fetch_*`、`prepare_*`）与各书检查脚本（`check_*`） |
 | `tests/` | 单元测试 |
@@ -63,7 +64,7 @@
 
 楚辞、古文观止、昭明文选、玉台新咏、乐府诗集、昌黎文钞、嘉祐集、诗品、沧浪诗话、白雨斋词话、文心雕龙、随园诗话（含补遗）、瓯北诗话、惜抱轩文集、古文辞类纂（原文以维基文库为主，其中约 180 篇维基缺，取自 ctext 字符识别本，未校对；《上凌屯田书》两处都没有，未收）、六朝文絜、人间词话、饮水词（人间词话、饮水词只有注释，没有白话；饮水词原页大多没有标点，句读据《纳兰词全集》移植、个别手工补点，详见 `tools/fetch_yinshuici.py`）
 
-首页另设“经典名篇”个人选藏，共 62 项，每项独立成页，有原文、逐句悬浮白话、折叠题解和注释；条目与来源见 `sources/classic_list/entries.json`，注译稿见 `src/classic_list/`。
+首页另设“经典名篇”个人选藏，共 62 项，每项独立成页，有原文、逐句悬浮白话、折叠题解和注释；条目与来源见 `sources/classic_list/entries.json`，注译稿见 `sources/classic_list/srctxt/`。
 
 ### 戏曲
 

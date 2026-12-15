@@ -21,11 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      # books/、根目录 index.html 和一部分书的 src/ 不进仓库：先由 regen_src.py 从 sources/ 生成 src/，再由 build.py 生成网页（本机共约 2 分钟，只用标准库）
+      # books/、根目录 index.html 和一部分书的 src/ 不进仓库：build.py 开头会先运行 regen_src.py 生成 .cache/src/，再生成网页（本机共约 2 分钟，只用标准库）
       - name: Install bs4 (used by the generator scripts)
         run: pip install beautifulsoup4
-      - name: Regenerate src from sources
-        run: python3 tools/regen_src.py
       - name: Build site
         run: python3 build.py
       - name: Stage site

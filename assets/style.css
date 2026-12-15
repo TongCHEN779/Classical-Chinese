@@ -213,3 +213,19 @@ h4.tcap{margin:18px 0 4px;font-size:15px;color:var(--muted)}
 .toc.side .fold::before{content:"▾"}
 .toc.side li.folded>.fold::before{content:"▸"}
 .toc.side li.folded>ul.sub{display:none}
+
+/* 目录下拉栏：一级标题前实心圆，二级空心圆，三级短横（标题折行时仍看得出哪一行是新条目）；数字格不加。
+   页条目本身是书名的目录（.bk，丛书/作品集）：书名不加圆圈，其下的小目录从实心圆算起 */
+.toc.side>ul>li:not(.grp),.toc>ol>li{position:relative;padding-left:1.15em}
+.toc.side>ul>li:not(.grp)::before,.toc>ol>li::before{content:"●";position:absolute;left:.1em;top:.55em;font-size:.5em;line-height:1.4;color:var(--muted)}
+.toc.side ul.sub:not(.num)>li{position:relative;padding-left:1.05em}
+.toc.side ul.sub:not(.num)>li::before{content:"○";position:absolute;left:0;top:.5em;font-size:.55em;line-height:1.4;color:var(--muted)}
+.toc.side ul.sub ul.lv:not(.num)>li{position:relative;padding-left:.95em}
+.toc.side ul.sub ul.lv:not(.num)>li::before{content:"–";position:absolute;left:0;top:0;color:var(--muted)}
+.toc.side.bk>ul>li:not(.grp){padding-left:0}
+.toc.side.bk>ul>li:not(.grp)::before{content:none}
+.toc.side.bk ul.sub:not(.num)>li::before{content:"●";top:.55em;font-size:.5em}
+.toc.side.bk ul.sub ul.lv:not(.num)>li{padding-left:1.05em}
+.toc.side.bk ul.sub ul.lv:not(.num)>li::before{content:"○";top:.5em;font-size:.55em}
+.toc.side.bk ul.sub ul.lv ul.lv:not(.num)>li{padding-left:.95em}
+.toc.side.bk ul.sub ul.lv ul.lv:not(.num)>li::before{content:"–";top:0;font-size:1em}
