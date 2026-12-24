@@ -1711,6 +1711,9 @@ POETRY = {
     "shidiantou": _orig_spec("shidiantou", "石点头", "［明］天然痴叟"),
     "gelianhuaying": _orig_spec("gelianhuaying", "隔帘花影", "［清］佚名"),
     "yanyibian": _orig_spec("yanyibian", "艳异编", "［明］息庵居士（旧题王世贞）"),
+    "yanyibianxuji": _orig_spec("yanyibianxuji", "艳异编续集", "［明］息庵居士（旧题王世贞）"),
+    "yulouchun": _orig_spec("yulouchun", "玉楼春", "［清］白云道人"),
+    "huifanglu": _orig_spec("huifanglu", "绘芳录", "［清］西泠野樵"),
     "xihuerji": _orig_spec("xihuerji", "西湖二集", "［明］周楫"),
     "xingshiyan": {**_orig_spec("xingshiyan", "型世言", "［明］陆人龙"), "original_footer": "原文取自中国哲学书电子化计划，为未经校对的电子本，偶有错字，未据影印本逐字校勘。"},
     "qingshi": _notes_spec("qingshi", "情史", "［明］冯梦龙"),
@@ -2034,6 +2037,9 @@ BOOK_INTRO = {
     "shidiantou": "明天然痴叟所作拟话本小说集，十四回，每篇一个故事，以劝善惩恶为旨。",
     "gelianhuaying": "清初无名氏据《续金瓶梅》改写的世情小说，四十八回，借南宫吉一家身后的遭际写因果报应。",
     "yanyibian": "明代文言小说选集，正编四十卷，分类汇录历代传奇、志怪与艳情故事。",
+    "yanyibianxuji": "《艳异编》的续编，十九卷，分类续辑传奇、志怪与艳情故事。",
+    "yulouchun": "清代才子佳人小说，二十四回，写邵卞嘉一家因得罪卢杞而离散、终得团圆的故事。",
+    "huifanglu": "晚清章回小说，八十回，又名《红闺春梦》，以金陵名妓与才子的交游离合为主线。",
     "xihuerji": "明周楫所作拟话本小说集，三十四卷，多写杭州与西湖一带的历史传说与人物故事。",
     "xingshiyan": "明陆人龙所作拟话本小说集，四十回，全称《峥霄馆评定通俗演义型世言》，是“三言二拍”之外重要的明末话本集。",
     "qingshi": "明冯梦龙编的笔记小说集，二十四卷，分类汇录历代男女之情的故事，以“情”立论。",
@@ -2229,7 +2235,8 @@ for _a, _an, _b, _bn in [("zibuyu", "子不语", "xuzibuyu", "续子不语"),
                          ("xiaodehao1", "笑得好初集", "xiaodehao2", "笑得好二集"),
                          ("jiuweigui", "九尾龟", "xujiuweigui", "九尾龟续集"),
                          ("haishangfanhuameng", "海上繁华梦", "xuhaishangfanhuameng", "续海上繁华梦"),
-                         ("chuke", "初刻拍案惊奇", "erke", "二刻拍案惊奇")]:
+                         ("chuke", "初刻拍案惊奇", "erke", "二刻拍案惊奇"),
+                         ("yanyibian", "艳异编", "yanyibianxuji", "艳异编续集")]:
     TIJIE_LINKS.setdefault(_a, []).append(("续作", f"../{_b}/index.html", _bn))
     TIJIE_LINKS.setdefault(_b, []).append(("前作", f"../{_a}/index.html", _an))
 
@@ -3106,6 +3113,8 @@ INITIAL = dict(zip("容战曾经梦政西水三肉春资餐小闲阅盐宋淮商
 INITIAL["荀"] = "X"
 INITIAL["隔"] = "G"
 INITIAL["艳"] = "Y"
+INITIAL["玉"] = "Y"
+INITIAL["绘"] = "H"
 INITIAL.setdefault("生", "S")
 INITIAL.setdefault("活", "H")
 INITIAL.setdefault("近", "J")
