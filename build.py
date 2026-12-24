@@ -1709,6 +1709,8 @@ POETRY = {
     "xiaodehao2w": dict(_orig_spec("xiaodehao2w", "笑得好二集·网传版本", "［清］石成金（网传本）"), original_only=False),
     "xiaozan": dict(_orig_spec("xiaozan", "笑赞", "［明］赵南星"), original_only=False),      # 原文页 + 叠加题解与注释（sources/<书>/notes/）
     "shidiantou": _orig_spec("shidiantou", "石点头", "［明］天然痴叟"),
+    "gelianhuaying": _orig_spec("gelianhuaying", "隔帘花影", "［清］佚名"),
+    "yanyibian": _orig_spec("yanyibian", "艳异编", "［明］息庵居士（旧题王世贞）"),
     "xihuerji": _orig_spec("xihuerji", "西湖二集", "［明］周楫"),
     "xingshiyan": {**_orig_spec("xingshiyan", "型世言", "［明］陆人龙"), "original_footer": "原文取自中国哲学书电子化计划，为未经校对的电子本，偶有错字，未据影印本逐字校勘。"},
     "qingshi": _notes_spec("qingshi", "情史", "［明］冯梦龙"),
@@ -2030,6 +2032,8 @@ BOOK_INTRO = {
     "xiaozan": "明赵南星所编的笑话集，共七十二则，每则之后缀以“赞曰”，借笑谈讽刺迂腐、贪吝、势利等世相。",
     "qingpingshantang": "明嘉靖年间洪楩（清平山堂主人）刊印的话本小说集，原称《六十家小说》，今仅存残本，收宋元以来的话本，如《快嘴李翠莲记》《西湖三塔记》《简帖和尚》《刎颈鸳鸯会》等，是现存较早的话本集。",
     "shidiantou": "明天然痴叟所作拟话本小说集，十四回，每篇一个故事，以劝善惩恶为旨。",
+    "gelianhuaying": "清初无名氏据《续金瓶梅》改写的世情小说，四十八回，借南宫吉一家身后的遭际写因果报应。",
+    "yanyibian": "明代文言小说选集，正编四十卷，分类汇录历代传奇、志怪与艳情故事。",
     "xihuerji": "明周楫所作拟话本小说集，三十四卷，多写杭州与西湖一带的历史传说与人物故事。",
     "xingshiyan": "明陆人龙所作拟话本小说集，四十回，全称《峥霄馆评定通俗演义型世言》，是“三言二拍”之外重要的明末话本集。",
     "qingshi": "明冯梦龙编的笔记小说集，二十四卷，分类汇录历代男女之情的故事，以“情”立论。",
@@ -3100,6 +3104,8 @@ INITIAL = dict(zip("容战曾经梦政西水三肉春资餐小闲阅盐宋淮商
 
 
 INITIAL["荀"] = "X"
+INITIAL["隔"] = "G"
+INITIAL["艳"] = "Y"
 INITIAL.setdefault("生", "S")
 INITIAL.setdefault("活", "H")
 INITIAL.setdefault("近", "J")
