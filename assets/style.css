@@ -226,3 +226,13 @@ h4.tcap{margin:18px 0 4px;font-size:15px;color:var(--muted)}
 .toc.side>ul>li:not(.grp)::before{content:none}
 .toc.side ul.sub ul.lv ul.lv:not(.num)>li{padding-left:.95em}
 .toc.side ul.sub ul.lv ul.lv:not(.num)>li::before{content:"–";top:0;font-size:1em}
+/* 总目录 */
+.letter-all{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--accent);font-size:15px;padding:4px 10px;text-decoration:none;display:inline-flex;align-items:center}
+.catalog-jump{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 .6em}
+.catalog-jump a{color:var(--accent);text-decoration:none}
+ul.catalog,ul.catalog ul{list-style:none;padding:0;margin:0}
+ul.catalog ul{padding-left:1.6em}
+ul.catalog li{padding:3px 0}
+ul.catalog a{color:var(--accent);text-decoration:none}
+ul.catalog a:hover{text-decoration:underline}
+ul.catalog span{margin-left:.8em;font-size:13px;color:var(--muted)}

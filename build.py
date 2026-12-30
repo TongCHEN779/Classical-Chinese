@@ -3269,6 +3269,42 @@ def build_collection(slug):
     (BOOKS_OUT / slug / "index.html").write_text(page(c["title"], body, "../../"), encoding="utf8")
 
 
+def build_catalog():
+    """总目录：全部条目的列表（不带简介），按书名首字拼音首字母分组；多级目录里的书列在所属目录之下。
+    直接取自 BOOKS / POETRY / COLLECTIONS，新增条目随构建自动列入。"""
+    leaves = set()
+
+    def item(key, b):
+        line = f'<a href="../{key}/index.html">{esc(b["title"])}</a><span>{esc(b["author"])}</span>'
+        if key not in COLLECTIONS:
+            leaves.add(key)
+            return f"<li>{line}</li>"
+        sub = []
+        for k in COLLECTIONS[key]["children"]:
+            sub.append(item(k, COLLECTIONS[k] if k in COLLECTIONS else POETRY[k]))
+        return f'<li>{line}<ul>{"".join(sub)}</ul></li>'
+
+    def order(entry):
+        title = entry[1]["title"].lstrip("《")
+        letter = "0-9" if title[0] in "0123456789" else INITIAL[title[0]]
+        return letter, title.encode("gb18030")      # GB 编码的常用字区按拼音排列
+
+    top = ([(b["slug"], b) for b in BOOKS] + [(k, v) for k, v in POETRY.items() if k not in COLLECTION_OF]
+           + [(k, c) for k, c in COLLECTIONS.items() if "parent" not in c])
+    groups = {}
+    for key, b in sorted(top, key=order):
+        groups.setdefault(order((key, b))[0], []).append(item(key, b))
+    jump = "".join(f'<a href="#l{c}">{c}</a>' for c in groups)
+    lists = "".join(f'<h3 class="grp" id="l{c}">{c}</h3><ul class="catalog">{"".join(v)}</ul>' for c, v in groups.items())
+    body = f"""<header class="top">
+{crumbs([("古典文库", "../../index.html"), ("总目录", None)])}
+<h1>总目录<small>共 {len(leaves)} 种</small></h1>
+</header>
+<main><nav class="catalog-jump" aria-label="按首字母跳转">{jump}</nav>{lists}</main>"""
+    (BOOKS_OUT / "zongmulu").mkdir(parents=True, exist_ok=True)
+    (BOOKS_OUT / "zongmulu" / "index.html").write_text(page("总目录", body, "../../"), encoding="utf8")
+
+
 def build_home():
     def card(href, b):
         first = b["title"][0]
@@ -3284,7 +3320,7 @@ def build_home():
 <div class="book-search" role="search" aria-label="搜索书籍">
 <label for="book-search">搜索书名、作者或简介</label>
 <div class="search-row"><input type="search" id="book-search" placeholder="例如：聊斋、王夫之、诗经" autocomplete="off" aria-controls="book-list"><button type="button" id="search-clear">清空</button></div>
-<div class="letters" id="letter-bar" role="group" aria-label="按书名首字拼音首字母浏览">{letters}</div>
+<div class="letters" id="letter-bar" role="group" aria-label="按书名首字拼音首字母浏览"><a class="letter-all" href="books/zongmulu/index.html">总目录</a>{letters}</div>
 <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
 </div>
 <ul class="books" id="book-list">{cards}</ul>
@@ -3302,5 +3338,6 @@ if __name__ == "__main__":
         build_poetry(_k, _v)
     for _k in COLLECTIONS:
         build_collection(_k)
+    build_catalog()
     build_home()
     print("done", dict(ANCHOR_STATS))
